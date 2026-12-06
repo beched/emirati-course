@@ -117,10 +117,10 @@ details .body{padding:0 0 12px}
 .prog{height:7px;background:var(--card2);border-radius:6px;overflow:hidden}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--grn),var(--gold));width:0;transition:width .3s}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
-.tile b{display:block;font-size:1.7rem;line-height:1;color:var(--gold)}
-.tile span{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.tile.grn b{color:var(--grn)}.tile.red b{color:var(--red)}.tile.blue b{color:var(--blue)}
+.tiles .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.tiles .tile b{display:block;font-size:1.7rem;line-height:1;color:var(--gold)}
+.tiles .tile span{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.tiles .tile.grn b{color:var(--grn)}.tiles .tile.red b{color:var(--red)}.tiles .tile.blue b{color:var(--blue)}
 
 /* lesson list */
 .lesson{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
@@ -164,12 +164,15 @@ details .body{padding:0 0 12px}
 .feedback.ok{color:var(--grn)}.feedback.no{color:var(--red)}
 .exkind{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
 .gapline{font-size:1.5rem;margin:6px 0 2px}.gapline .az{display:block;font-size:.95rem}
-.tilezone{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:6px;border:1px dashed var(--line);border-radius:12px;margin:6px 0;direction:rtl}
-.tilepool{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;direction:rtl}
-.tile{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;line-height:1.2}
-.tile .ar{font-size:1.3rem}.tile .az{font-size:.75rem}
+.tilezone{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:6px;border:1px dashed var(--line);border-radius:12px;margin:6px 0;direction:ltr}
+.tilepool{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;direction:ltr}
+body.hide-az .tilezone,body.hide-az .tilepool{direction:rtl}
+.tilezone:empty::before{content:"tap the words below in order →";color:var(--muted);font-size:.8rem;align-self:center;padding:0 6px}
+body.hide-az .tilezone:empty::before{content:"← اضغط الكلمات بالترتيب";font-family:var(--arfont)}
+.wtile{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.wtile .ar{font-size:1.3rem}.wtile .az{font-size:.8rem}
 .card.redo{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 25%,transparent)}
-.tile.used{visibility:hidden}
+.wtile.used{visibility:hidden}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mgrid .opt{margin:0;text-align:center;padding:9px 8px}.mgrid .opt .ar{font-size:1.25rem}
 .opt.sel{border-color:var(--blue);background:rgba(80,140,255,.15)}
@@ -846,6 +849,52 @@ const PHR2 = {
  {en:"(reply) Thanks — may God keep you safe (to m / f)",ar:"اللهْ يْسَلّمَكْ / اللهْ يْسَلّمِچْ",az:"Allah yisallmak / Allah yisallmich"},
  {en:"Get to the point (lit. give me the butter)",ar:"عَطْني الزِّبْدَة",az:"3atni el zibda"},
 ],
+"Talking with kids":[
+ {en:"Come here! (to a boy / girl / kids)",ar:"تَعالْ هِني! / تَعالي هِني! / تَعالوا هِني!",az:"ta3aal hini! / ta3aali hini! / ta3aalaw hini!"},
+ {en:"Stop it! Enough!",ar:"بَسْ! خَلاصْ!",az:"bas! khalaas!"},
+ {en:"Stop! (stand still)",ar:"اوْقَفْ!",az:"ogaf!"},
+ {en:"Come on, faster!",ar:"يَلّا، بْسُرْعَة!",az:"yalla, bsur3a!"},
+ {en:"Slowly, slowly",ar:"شْوَيْ شْوَيْ",az:"shway shway"},
+ {en:"Bring it here",ar:"ييبَه هِني",az:"yeebah hini"},
+ {en:"Take it there",ar:"وَدّيه هِناكْ",az:"waddeeh hinaak"},
+ {en:"Put it here",ar:"حُطَّه هِني",az:"7ottah hini"},
+ {en:"Here, take it",ar:"خِذَه",az:"khidhah"},
+ {en:"Give it to me",ar:"عَطْني إيّاهْ",az:"3atni iyyaah"},
+ {en:"I have this · This is mine",ar:"عِنْدي هٰذا · هٰذا حَقّي",az:"3indi haadha · haadha 7aggi"},
+ {en:"Whose is this?",ar:"حَقّ مِنو هٰذا؟",az:"7ag minoo haadha?"},
+ {en:"What do you want? (to a boy / girl)",ar:"شُو تْبا؟ / شُو تْبينْ؟",az:"shoo taba? / shoo tabeen?"},
+ {en:"Are you hungry? (to a boy / girl)",ar:"إنْتَ يوعانْ؟ / إنْتِ يوعانَة؟",az:"enta yoo3aan? / enti yoo3aana?"},
+ {en:"Do you want water?",ar:"تْبا مايْ؟",az:"taba maay?"},
+ {en:"Let's eat!",ar:"يَلّا ناكِلْ!",az:"yalla naakil!"},
+ {en:"Let's play!",ar:"يَلّا نِلْعَبْ!",az:"yalla nil3ab!"},
+ {en:"Let's go home",ar:"يَلّا نْروحْ البِيْتْ",az:"yalla nroo7 el bait"},
+ {en:"Careful!",ar:"دِيرْ بالَكْ!",az:"diir baalak!"},
+ {en:"Don't touch! It's hot",ar:"لا تِلْمِسْ! حارّ",az:"la tilmis! 7aarr"},
+ {en:"Don't run!",ar:"لا تِرْكِضْ!",az:"la tirkidh!"},
+ {en:"Get down from there",ar:"اِنْزِلْ مِنْ هِناكْ",az:"inzil min hinaak"},
+ {en:"Sit down",ar:"اِقْعَدْ",az:"ig3ad"},
+ {en:"Get up!",ar:"قومْ!",az:"goom!"},
+ {en:"Wash your hands",ar:"غَسِّلْ إيدَكْ",az:"ghassil eedak"},
+ {en:"Put on your sandals",ar:"اِلْبَسْ نَعالَكْ",az:"ilbas na3aalak"},
+ {en:"Hold my hand",ar:"اِمْسِكْ إيدي",az:"imsik eedi"},
+ {en:"Wait a bit",ar:"تْرَيّا شْوَيْ",az:"trayya shway"},
+ {en:"Don't cry, sweetie",ar:"لا تْصيحْ، حَبيبي",az:"la tseeh, 7abeebi"},
+ {en:"What's wrong? Why are you crying?",ar:"شُو فيكْ؟ لَيْشْ تْصيحْ؟",az:"shoo feek? laish tseeh?"},
+ {en:"Where does it hurt?",ar:"وِيْنْ يْعَوْرَكْ؟",az:"wain y3awrak?"},
+ {en:"Never mind, it's OK",ar:"مَعْلَيْشْ، عادي",az:"ma3laish, 3aadi"},
+ {en:"Well done! (to a boy / girl)",ar:"شاطِرْ! / شاطْرَة!",az:"shaatir! / shaatra!"},
+ {en:"Great job!",ar:"كَفو!",az:"kafu!"},
+ {en:"I'm proud of you",ar:"أنا فَخورْ فيكْ",az:"ana fakhoor feek"},
+ {en:"Don't fight!",ar:"لا تِتْعارْكونْ!",az:"la tit3aarkoon!"},
+ {en:"Give your brother some",ar:"عَطِ أخوكْ شْوَيْ",az:"3ati akhook shway"},
+ {en:"Say thank you",ar:"قولْ شُكْراً",az:"gool shukran"},
+ {en:"Let me see",ar:"خَلّني أشوفْ",az:"khallni ashoof"},
+ {en:"Bedtime!",ar:"وَقِتْ النّومْ!",az:"wagt el noom!"},
+ {en:"Brush your teeth",ar:"فَرِّشْ أسْنانَكْ",az:"farrish asnaanak"},
+ {en:"Not allowed!",ar:"مَمْنوعْ!",az:"mamnoo3!"},
+ {en:"Enjoy your meal!",ar:"بِالعافْيَة!",az:"bil3aafya!"},
+ {en:"I love you lots (to a boy / girl)",ar:"أحِبَّكْ وايِدْ / أحِبِّچْ وايِدْ",az:"a7ebbak wayed / a7ebbich wayed"}],
+
 "A line from the Little Prince (Emirati)":[
  {en:"You only see well with the heart; the important things are invisible to the eye.",ar:"ما نْشوفْ زِيْنْ إلا بِالقَلِبْ، وْالأُمورْ المُهِمَّة ما تْشوفْها العِيْنْ",az:"ma nshoof zain illa bil-galb, w-el umoor el muhimma ma tshoofha el 3ain"},
  {en:"It's the time you spent on your rose that makes it so important.",ar:"الوَقِتْ اللّي قَظَّيْتَه وِيا وَرْدَتَكْ هو اللّي عَطاها الأهَمِّيَّة",az:"el wagt elli gadhdhaitah wiya wardatak hu elli 3ataaha el ahammiyya"},
@@ -1253,8 +1302,8 @@ const VERBS = [
 
 {id:"take",en:["take","takes","took"],mode:"trans",
  objs:[{ar:"الشَّنْطَة",az:"el shanta",en:"the bag"},{ar:"المِفْتاحْ",az:"el muftaa7",en:"the key"}],
- az:{pa:["khadht","khadht","khadhti","khadh","khadhat","khadhna","khadhtaw","khadhaw"],pr:["aakhidh","taakhidh","taakhdheen","yaakhidh","taakhidh","naakhidh","taakhdhoon","yaakhdhoon"],im:["khudh","khudhi","khudhaw"]},
- ar:{pa:["خَذْتْ","خَذْتْ","خَذْتي","خَذْ","خَذَتْ","خَذْنا","خَذْتوا","خَذوا"],pr:["آخِذْ","تاخِذْ","تاخْذينْ","ياخِذْ","تاخِذْ","ناخِذْ","تاخْذونْ","ياخْذونْ"],im:["خُذْ","خُذي","خُذوا"]}},
+ az:{pa:["khadht","khadht","khadhti","khadh","khadhat","khadhna","khadhtaw","khadhaw"],pr:["aakhidh","taakhidh","taakhdheen","yaakhidh","taakhidh","naakhidh","taakhdhoon","yaakhdhoon"],im:["khidh","khidhi","khidhaw"]},
+ ar:{pa:["خَذْتْ","خَذْتْ","خَذْتي","خَذْ","خَذَتْ","خَذْنا","خَذْتوا","خَذوا"],pr:["آخِذْ","تاخِذْ","تاخْذينْ","ياخِذْ","تاخِذْ","ناخِذْ","تاخْذونْ","ياخْذونْ"],im:["خِذْ","خِذي","خِذوا"]}},
 
 {id:"put",en:["put","puts","put"],mode:"trans",
  objs:[{ar:"الشَّنْطَة",az:"el shanta",en:"the bag"},{ar:"الفْلوسْ",az:"el floos",en:"the money"}],
@@ -1290,6 +1339,26 @@ const VERBS = [
  objs:[{ar:"مِفْتاحي",az:"muftaa7i",en:"my key"},{ar:"الدَّرِبْ",az:"el darb",en:"the way"}],
  az:{pa:["dawwart","dawwart","dawwarti","dawwar","dawwarat","dawwarna","dawwartaw","dawwaraw"],pr:["adawwir","tdawwir","tdawwreen","ydawwir","tdawwir","ndawwir","tdawwroon","ydawwroon"],im:["dawwir","dawwri","dawwraw"]},
  ar:{pa:["دَوَّرْتْ","دَوَّرْتْ","دَوَّرْتي","دَوَّرْ","دَوّرَتْ","دَوَّرْنا","دَوَّرْتوا","دَوّروا"],pr:["أدَوِّرْ","تْدَوِّرْ","تْدَوّرينْ","يْدَوِّرْ","تْدَوِّرْ","نْدَوِّرْ","تْدَوّرونْ","يْدَوّرونْ"],im:["دَوِّرْ","دَوّري","دَوّروا"]}},
+
+{id:"come",en:["come","comes","came"],mode:"intrans",noFut:true,
+ objs:[{ar:"هِني",az:"hini",en:"here"},{ar:"البِيْتْ",az:"el bait",en:"home"},{ar:"بَدْري",az:"badri",en:"early"},{ar:"وِيايْ",az:"wiyaay",en:"with me"}],
+ az:{pa:["yeet","yeet","yeeti","yaa","yat","yeena","yeetaw","yaw"],pr:["ayi","tiyi","tiyeen","yiyi","tiyi","niyi","tiyoon","yiyoon"],im:["ta3aal","ta3aali","ta3aalaw"]},
+ ar:{pa:["يِيتْ","يِيتْ","يِيتي","يا","يَتْ","يِينا","يِيتوا","يوا"],pr:["أيي","تِيي","تِيينْ","يِيي","تِيي","نِيي","تِيونْ","يِيونْ"],im:["تَعالْ","تَعالي","تَعالوا"]}},
+
+{id:"bring",en:["bring","brings","brought"],mode:"trans",
+ objs:[{ar:"الطّابَة",az:"el taaba",en:"the ball"},{ar:"مايْ",az:"maay",en:"water"},{ar:"الكِتابْ",az:"el kitaab",en:"the book"},{ar:"الشَّنْطَة",az:"el shanta",en:"the bag"}],
+ az:{pa:["yibt","yibt","yibti","yaab","yaabat","yibna","yibtaw","yaabaw"],pr:["ayeeb","tyeeb","tyeebeen","yyeeb","tyeeb","nyeeb","tyeeboon","yyeeboon"],im:["yeeb","yeebi","yeebaw"]},
+ ar:{pa:["يِبْتْ","يِبْتْ","يِبْتي","يابْ","يابَتْ","يِبْنا","يِبْتوا","يابوا"],pr:["أييبْ","تْييبْ","تْييبينْ","يْييبْ","تْييبْ","نْييبْ","تْييبونْ","يْييبونْ"],im:["ييبْ","ييبي","ييبوا"]}},
+
+{id:"wash",en:["wash","washes","washed"],mode:"trans",
+ objs:[{ar:"المَواعينْ",az:"el mawaa3een",en:"the dishes"},{ar:"الهْدومْ",az:"el hdoom",en:"the clothes"},{ar:"السَّيّارَة",az:"el sayyaara",en:"the car"}],
+ az:{pa:["ghassalt","ghassalt","ghassalti","ghassal","ghassalat","ghassalna","ghassaltaw","ghassalaw"],pr:["aghassil","tghassil","tghassleen","yghassil","tghassil","nghassil","tghassloon","yghassloon"],im:["ghassil","ghassli","ghasslaw"]},
+ ar:{pa:["غَسَّلْتْ","غَسَّلْتْ","غَسَّلْتي","غَسَّلْ","غَسّلَتْ","غَسَّلْنا","غَسَّلْتوا","غَسّلوا"],pr:["أغَسِّلْ","تْغَسِّلْ","تْغَسّلينْ","يْغَسِّلْ","تْغَسِّلْ","نْغَسِّلْ","تْغَسّلونْ","يْغَسّلونْ"],im:["غَسِّلْ","غَسّلي","غَسّلوا"]}},
+
+{id:"wear",en:["wear","wears","wore"],mode:"trans",
+ objs:[{ar:"كَنْدورَة",az:"kandoora",en:"a kandoora"},{ar:"هْدومْ يِديدَة",az:"hdoom yedeeda",en:"new clothes"},{ar:"نَظّارَة",az:"nadhdhaara",en:"glasses"}],
+ az:{pa:["libast","libast","libasti","libas","libsat","libasna","libastaw","libsaw"],pr:["albas","tilbas","tilbaseen","yilbas","tilbas","nilbas","tilbasoon","yilbasoon"],im:["ilbas","ilbasi","ilbasaw"]},
+ ar:{pa:["لِبَسْتْ","لِبَسْتْ","لِبَسْتي","لِبَسْ","لِبْسَتْ","لِبَسْنا","لِبَسْتوا","لِبْسوا"],pr:["ألْبَسْ","تِلْبَسْ","تِلْبَسينْ","يِلْبَسْ","تِلْبَسْ","نِلْبَسْ","تِلْبَسونْ","يِلْبَسونْ"],im:["اِلْبَسْ","اِلْبَسي","اِلْبَسوا"]}}
 ];
 
 /* ===== STRUCTURED COURSE =====
@@ -1391,7 +1460,7 @@ ex:[
  {t:'mcq',q:"“this is a car” — which is right?",opts:[{az:"haadhi sayyaara",ar:"هٰذي سَيّارَة"},{az:"haadha sayyaara",ar:"هٰذا سَيّارَة"},{az:"hal sayyaara",ar:"هالسَيّارَة"},{az:"dheech sayyaara",ar:"ذيچْ سَيّارَة"}],a:0,why:"<i>hal sayyaara</i> is just “this car” (no sentence); <i>dheech</i> is “that”; sayyaara is feminine, so haadhi."},
  {t:'say',q:"this is a book",ans:{az:"haadha kitaab",ar:"هٰذا كِتابْ"}},
  {t:'say',q:"this house is nice",ans:{az:"hal bait 7elo",ar:"هالبِيْتْ حِلو"}},
- {t:'say',q:"this is a car",ans:{az:"haadhi sayyaara",ar:"هٰذي سَيّارَة"}},
+ {t:'say',q:"this is coffee",ans:{az:"haadhi gahwa",ar:"هٰذي قَهْوَة"}},
  {t:'say',q:"this book is new",ans:{az:"hal kitaab yedeed",ar:"هالكِتابْ يِديدْ"}},
  {t:'mcq',q:"“that (m)”",opts:[{az:"dhaak",ar:"ذاكْ"},{az:"dheech",ar:"ذيچْ"},{az:"haadha",ar:"هٰذا"},{az:"hal-",ar:"هالـ"}],a:0},
  {t:'say',q:"that's a boy",ans:{az:"dhaak walad",ar:"ذاكْ وَلَدْ"}},
@@ -1430,9 +1499,9 @@ ex:[
  {t:'say',q:"he has a lot of money",ans:{az:"3indah floos wayed",ar:"عِنْدَه فْلوسْ وايِدْ"}},
  {t:'say',q:"this is their house",ans:{az:"haadha baithum",ar:"هٰذا بِيْتْهُمْ"}},
  {t:'say',q:"our house is big",ans:{az:"baitna kbeer",ar:"بِيْتْنا كِبيرْ"}},
- {t:'fix',q:"“I have a car” — only one is right:",opts:[{az:"3indi sayyaara",ar:"عِنْدي سَيّارَة"},{az:"ana sayyaara",ar:"أنا سَيّارَة"},{az:"sayyaarti",ar:"سَيّارْتي"},{az:"3indak sayyaara",ar:"عِنْدَكْ سَيّارَة"}],a:0,why:"3indi = “at me” — Arabic has no verb “to have”. <i>ana sayyaara</i> = “I am a car”, <i>sayyaarti</i> = “my car”."},
-{t:'gap',q:"do you have time? (to a man)",s:{az:"___ wagt?",ar:"___ وَقِتْ؟"},opts:[{az:"3indak",ar:"عِنْدَكْ"},{az:"3indi",ar:"عِنْدي"},{az:"3indah",ar:"عِنْدَه"},{az:"wagtak",ar:"وَقْتَكْ"}],a:0},
- {t:'build',q:"he has a lot of money",ans:{az:"3indah floos wayed",ar:"عِنْدَه فْلوسْ وايِدْ"},extra:[{az:"3indi",ar:"عِنْدي"}]},
+ {t:'fix',q:"“we have a car” — only one is right:",opts:[{az:"3indna sayyaara",ar:"عِنْدْنا سَيّارَة"},{az:"e7na sayyaara",ar:"إحْنا سَيّارَة"},{az:"sayyaaratna",ar:"سَيّارَتْنا"},{az:"3indhum sayyaara",ar:"عِنْدْهُمْ سَيّارَة"}],a:0,why:"3indna = “at us” — Arabic has no verb “to have”. <i>e7na sayyaara</i> = “we are a car”, <i>sayyaaratna</i> = “our car”, <i>3indhum</i> = “they have”."},
+{t:'gap',q:"does she have time?",s:{az:"___ wagt?",ar:"___ وَقِتْ؟"},opts:[{az:"3indha",ar:"عِنْدْها"},{az:"3indah",ar:"عِنْدَه"},{az:"3indi",ar:"عِنْدي"},{az:"wagtha",ar:"وَقِتْها"}],a:0},
+ {t:'build',q:"they have a big house",ans:{az:"3indhum bait kbeer",ar:"عِنْدْهُمْ بِيْتْ كِبيرْ"},extra:[{az:"3indah",ar:"عِنْدَه"}]},
  {t:'match',pairs:[{az:"baiti",ar:"بِيْتي",en:"my house"},{az:"baitak",ar:"بِيْتَكْ",en:"your (m) house"},{az:"baitah",ar:"بِيْتَه",en:"his house"},{az:"baitha",ar:"بِيْتْها",en:"her house"},{az:"baitna",ar:"بِيْتْنا",en:"our house"}]}]},
 
 {id:"iform",t:"Core verbs — “I ___”",sub:"one prefix unlocks dozens",drill:{gen:'iform'},
@@ -1449,7 +1518,7 @@ html:`<p class="lead">To say “I do X”, start the verb with <b>a-</b> (أ). E
 <table class="matrix"><tr><td class="p">root k·t·b <small>(writing)</small></td><td class="ar">أكْتِبْ</td><td class="azc">a-ktib = I write</td></tr>
 <tr><td class="p">root sh·r·b <small>(drinking)</small></td><td class="ar">أشْرَبْ</td><td class="azc">a-shrab = I drink</td></tr>
 <tr><td class="p">root l·3·b <small>(playing)</small></td><td class="ar">ألْعَبْ</td><td class="azc">a-l3ab = I play</td></tr></table>
-<div class="callout g">The payoff: the moment you know a root you can build “I …” — <b>k·t·b → aktib</b> (I write), <b>f·h·m → afham</b> (I understand). The <b>Word Builder</b> (Reference) shows how the same root makes the noun, the doer and the place too.</div>
+<div class="callout g">The payoff: the moment you know a root you can build “I …” — <b>k·t·b → aktib</b> (I write), <b>f·h·m → afham</b> (I understand). The same root also makes the noun, the doer, the place… Those templates are called <b>awzaan</b> (patterns, written with the dummy root f·3·l: <i>faa3il, maf3al…</i>) and get four lessons of their own: <b>Roots & patterns</b> (A2) and <b>Verb families I–II, Rare templates</b> (B1–B2). The <b>Word Builder</b> (Reference) lists every root.</div>
 ${G("أرْمِسْ عَرَبي شْوَيْ بَسْ","armes 3arabi shway bas","I speak a little Arabic")}
 ${G("أسيرْ البِيْتْ وْ أرْقُدْ","aseer el bait wo argud","I go home and I sleep")}
 <div class="callout">A few verbs bend the vowels (hollow: aroo7 / aseer / ashoof; doubled: a7ebb / a7ott) — but they all still start with <b>a-</b>. The full “he/you/we…” set comes in the Present-tense lesson.</div>
@@ -1529,13 +1598,13 @@ ex:[
  {t:'say',q:"I don't have money",ans:{az:"ma 3indi floos",ar:"ما عِنْدي فْلوسْ"}},
  {t:'mcq',q:"Which “not” goes with an adjective? “I'm not busy”",opts:[{az:"ana mub mashghool",ar:"أنا مُبْ مَشْغولْ"},{az:"ana ma mashghool",ar:"أنا ما مَشْغولْ"},{az:"ma ana mashghool",ar:"ما أنا مَشْغولْ"},{az:"ana mashghool mub",ar:"أنا مَشْغولْ مُبْ"}],a:0},
  {t:'say',q:"there's no water",ans:{az:"ma fee maay",ar:"ما فِيْ مايْ"}},
- {t:'say',q:"I'm not busy",ans:{az:"ana mub mashghool",ar:"أنا مُبْ مَشْغولْ"}},
- {t:'mcq',q:"“I don't have money”",opts:[{az:"ma 3indi floos",ar:"ما عِنْدي فْلوسْ"},{az:"mub 3indi floos",ar:"مُبْ عِنْدي فْلوسْ"},{az:"ma floos",ar:"ما فْلوسْ"},{az:"3indi ma floos",ar:"عِنْدي ما فْلوسْ"}],a:0},
- {t:'say',q:"this isn't my car",ans:{az:"haadhi mub sayyaarti",ar:"هٰذي مُبْ سَيّارَتي"}},
+ {t:'say',q:"she's not tired",ans:{az:"hi mub ta3baana",ar:"هِيْ مُبْ تَعْبانَة"}},
+ {t:'mcq',q:"“he doesn't have time”",opts:[{az:"ma 3indah wagt",ar:"ما عِنْدَه وَقِتْ"},{az:"mub 3indah wagt",ar:"مُبْ عِنْدَه وَقِتْ"},{az:"ma wagt",ar:"ما وَقِتْ"},{az:"3indah ma wagt",ar:"عِنْدَه ما وَقِتْ"}],a:0,why:"3ind behaves like a verb here, so it takes <b>ma</b>, placed in front."},
+ {t:'say',q:"this isn't my car",ans:{az:"haadhi mub sayyaarti",ar:"هٰذي مُبْ سَيّارْتي"}},
  {t:'say',q:"he isn't tired",ans:{az:"hu mub ta3baan",ar:"هُوْ مُبْ تَعْبانْ"}},
  {t:'say',q:"I don't have a house",ans:{az:"ma 3indi bait",ar:"ما عِنْدي بِيْتْ"}},
  {t:'mcq',q:"“there's no time”",opts:[{az:"ma fee wagt",ar:"ما فِيْ وَقِتْ"},{az:"mub fee wagt",ar:"مُبْ فِيْ وَقِتْ"},{az:"fee ma wagt",ar:"فِيْ ما وَقِتْ"},{az:"ma wagt fee",ar:"ما وَقِتْ فِيْ"}],a:0},
-{t:'gap',q:"this isn't my car",s:{az:"haadhi ___ sayyaarti",ar:"هٰذي ___ سَيّارْتي"},opts:[{az:"mub",ar:"مُبْ"},{az:"ma",ar:"ما"},{az:"la",ar:"لا"},{az:"ma fee",ar:"ما فِيْ"}],a:0,why:"mub negates a noun or adjective; ma negates a verb or 3ind/fee."},
+{t:'gap',q:"this isn't his book",s:{az:"haadha ___ kitaabah",ar:"هٰذا ___ كِتابَه"},opts:[{az:"mub",ar:"مُبْ"},{az:"ma",ar:"ما"},{az:"la",ar:"لا"},{az:"ma fee",ar:"ما فِيْ"}],a:0,why:"mub negates a noun or adjective; ma negates a verb or 3ind/fee."},
  {t:'gap',q:"I don't have time",s:{az:"___ 3indi wagt",ar:"___ عِنْدي وَقِتْ"},opts:[{az:"ma",ar:"ما"},{az:"mub",ar:"مُبْ"},{az:"la",ar:"لا"}],a:0},
  {t:'build',q:"he isn't tired, he's busy",ans:{az:"hu mub ta3baan, hu mashghool",ar:"هُوْ مُبْ تَعْبانْ، هُوْ مَشْغولْ"},extra:[{az:"ma",ar:"ما"}]}]},
 
@@ -1605,7 +1674,7 @@ ex:[
  {t:'mcq',q:"“she eats” — remember she shares a prefix with “you (m)”.",opts:[{az:"taakil",ar:"تاكِلْ"},{az:"yaakil",ar:"ياكِلْ"},{az:"naakil",ar:"ناكِلْ"},{az:"taakleen",ar:"تاكْلينْ"}],a:0},
  {t:'mcq',q:"“they see”",opts:[{az:"yshoofoon",ar:"يْشوفونْ"},{az:"tshoofoon",ar:"تْشوفونْ"},{az:"nshoof",ar:"نْشوفْ"},{az:"shaafaw",ar:"شافوا"}],a:0},
 {t:'match',pairs:[{az:"nishrab",ar:"نِشْرَبْ",en:"we drink"},{az:"tishrabeen",ar:"تِشْرَبينْ",en:"you (f) drink"},{az:"yishrab",ar:"يِشْرَبْ",en:"he drinks"},{az:"yishrboon",ar:"يِشْرْبونْ",en:"they drink"},{az:"ashrab",ar:"أشْرَبْ",en:"I drink"}]},
- {t:'gap',q:"she sees the sea",s:{az:"hi ___ el ba7ar",ar:"هِيْ ___ البَحَرْ"},opts:[{az:"tshoof",ar:"تْشوفْ"},{az:"yshoof",ar:"يْشوفْ"},{az:"tshoofeen",ar:"تْشوفينْ"},{az:"ashoof",ar:"أشوفْ"}],a:0,why:"“she” and “you (m)” share t‑ with no ending; ‑een is only for “you (f)”."},
+ {t:'gap',q:"you (m) see the sea",s:{az:"enta ___ el ba7ar",ar:"إنْتَ ___ البَحَرْ"},opts:[{az:"tshoof",ar:"تْشوفْ"},{az:"yshoof",ar:"يْشوفْ"},{az:"tshoofeen",ar:"تْشوفينْ"},{az:"ashoof",ar:"أشوفْ"}],a:0,why:"“she” and “you (m)” share t‑ with no ending; ‑een is only for “you (f)”."},
  {t:'build',q:"you (f) drink coffee and tea",ans:{az:"tishrabeen gahwa wo chai",ar:"تِشْرَبينْ قَهْوَة وْ چايْ"},extra:[{az:"tishrab",ar:"تِشْرَبْ"}]}]},
 
 {id:"future",t:"Future — add b-",drill:{gen:'verb',layer:'future'},
@@ -1627,7 +1696,7 @@ ex:[
  {t:'say',q:"we'll go to the desert",ans:{az:"banroo7 el barr",ar:"بَنْروحْ البَرّ"}},
  {t:'say',q:"will you (m) drink tea?",ans:{az:"batishrab chai?",ar:"بَتِشْرَبْ چايْ؟"}},
  {t:'mcq',q:"“they'll eat”",opts:[{az:"bayaakloon",ar:"بَياكْلونْ"},{az:"yaakloon",ar:"ياكْلونْ"},{az:"aklaw",ar:"أكْلوا"},{az:"bataakil",ar:"بَتاكِلْ"}],a:0},
-{t:'gap',q:"I won't go tomorrow",s:{az:"___ baroo7 baacher",ar:"___ بَروحْ باچِرْ"},opts:[{az:"ma",ar:"ما"},{az:"mub",ar:"مُبْ"},{az:"la",ar:"لا"}],a:0,why:"b‑ is a verb prefix, so it takes ma like any verb."},
+{t:'gap',q:"she won't go tomorrow",s:{az:"___ batroo7 baacher",ar:"___ بَتْروحْ باچِرْ"},opts:[{az:"ma",ar:"ما"},{az:"mub",ar:"مُبْ"},{az:"la",ar:"لا"}],a:0,why:"b‑ is a verb prefix, so it takes ma like any verb."},
  {t:'match',pairs:[{az:"baroo7",ar:"بَروحْ",en:"I'll go"},{az:"batroo7",ar:"بَتْروحْ",en:"you'll go / she'll go"},{az:"bayroo7",ar:"بَيْروحْ",en:"he'll go"},{az:"banroo7",ar:"بَنْروحْ",en:"we'll go"},{az:"bayroo7oon",ar:"بَيْروحونْ",en:"they'll go"}]},
  {t:'build',q:"tomorrow we'll go to the desert",ans:{az:"baacher banroo7 el barr",ar:"باچِرْ بَنْروحْ البَرّ"},extra:[{az:"ri7na",ar:"رِحْنا"}]}]},
 
@@ -1651,9 +1720,9 @@ ex:[
  {t:'mcq',q:"“he ate”",opts:[{az:"akal",ar:"أكَلْ"},{az:"akalt",ar:"أكَلْتْ"},{az:"yaakil",ar:"ياكِلْ"},{az:"aklaw",ar:"أكْلوا"}],a:0},
  {t:'say',q:"we went home",ans:{az:"ri7na el bait",ar:"رِحْنا البِيْتْ"}},
  {t:'say',q:"we drank coffee yesterday",ans:{az:"shirabna gahwa ams",ar:"شِرَبْنا قَهْوَة أمْسْ"}},
- {t:'say',q:"where did you go yesterday?",ans:{az:"wain ri7t ams?",ar:"وِيْنْ رِحِتْ أمْسْ؟"}},
+ {t:'say',q:"where did she go yesterday?",ans:{az:"wain raa7at ams?",ar:"وِيْنْ راحَتْ أمْسْ؟"}},
  {t:'say',q:"they saw a movie",ans:{az:"shaafaw film",ar:"شافوا فيلمْ"}},
- {t:'say',q:"she ate fish",ans:{az:"aklat simach",ar:"أكْلَتْ سِمَچْ"}},
+ {t:'say',q:"they ate bread",ans:{az:"aklaw khubz",ar:"أكْلوا خُبِزْ"}},
  {t:'mcq',q:"Which ending marks “she”?",opts:[{az:"‑at (shirbat)",ar:"ـَتْ"},{az:"‑t (shirabt)",ar:"ـتْ"},{az:"‑na (shirabna)",ar:"ـنا"},{az:"‑aw (shirbaw)",ar:"ـوا"}],a:0},
  {t:'mcq',q:"“I've been to Dubai” in Emirati is…",opts:[{az:"ri7t Dubai",ar:"رِحِتْ دُبَيْ"},{az:"aroo7 Dubai",ar:"أروحْ دُبَيْ"},{az:"kint aroo7 Dubai",ar:"كِنِتْ أروحْ دُبَيْ"},{az:"baroo7 Dubai",ar:"بَروحْ دُبَيْ"}],a:0,why:"Emirati has no separate “have done” — the plain past covers it. <i>kint aroo7</i> = “I used to go”."},
 {t:'match',pairs:[{az:"shirabt",ar:"شِرَبْتْ",en:"I drank"},{az:"shirab",ar:"شِرَبْ",en:"he drank"},{az:"shirbat",ar:"شِرْبَتْ",en:"she drank"},{az:"shirabna",ar:"شِرَبْنا",en:"we drank"},{az:"shirbaw",ar:"شِرْبوا",en:"they drank"}]},
@@ -1674,7 +1743,7 @@ ex:[
  {t:'say',q:"eat! (to a man)",ans:{az:"kil",ar:"كِلْ"}},
  {t:'say',q:"don't go!",ans:{az:"la troo7",ar:"لا تْروحْ"}},
  {t:'say',q:"drink coffee! (to a man)",ans:{az:"ishrab gahwa",ar:"اِشْرَبْ قَهْوَة"}},
- {t:'mcq',q:"“come!” (to a woman)",opts:[{az:"ta3aali",ar:"تَعالي"},{az:"ta3aal",ar:"تَعالْ"},{az:"roo7",ar:"روحْ"},{az:"khudh",ar:"خُذْ"}],a:0},
+ {t:'mcq',q:"“come!” (to a woman)",opts:[{az:"ta3aali",ar:"تَعالي"},{az:"ta3aal",ar:"تَعالْ"},{az:"roo7",ar:"روحْ"},{az:"khidh",ar:"خِذْ"}],a:0},
  {t:'say',q:"don't eat!",ans:{az:"la taakil",ar:"لا تاكِلْ"}},
  {t:'say',q:"look at this!",ans:{az:"shoof haadha",ar:"شوفْ هٰذا"}},
  {t:'say',q:"don't drink tea!",ans:{az:"la tishrab chai",ar:"لا تِشْرَبْ چايْ"}},
@@ -1858,7 +1927,7 @@ ex:[
  {t:'say',q:"I was eating",ans:{az:"kint aakil",ar:"كِنِتْ آكِلْ"}},
  {t:'mcq',q:"“she was”",opts:[{az:"kaanat",ar:"كانَتْ"},{az:"kaan",ar:"كانْ"},{az:"kint",ar:"كِنِتْ"},{az:"kinna",ar:"كِنّا"}],a:0},
  {t:'say',q:"yesterday I was tired",ans:{az:"ams kint ta3baan",ar:"أمْسْ كِنِتْ تَعْبانْ"}},
- {t:'fix',q:"“I used to work in Dubai” — only one is right:",opts:[{az:"kint ashteghel fee Dubai",ar:"كِنِتْ أشْتِغِلْ فِيْ دُبَيْ"},{az:"kint ishtaghalt fee Dubai",ar:"كِنِتْ اِشْتَغَلْتْ فِيْ دُبَيْ"},{az:"kaan ashteghel fee Dubai",ar:"كانْ أشْتِغِلْ فِيْ دُبَيْ"},{az:"bashteghel fee Dubai",ar:"بَشْتِغِلْ فِيْ دُبَيْ"}],a:0,why:"kaan is conjugated too (kint = I was) and the verb after it stays present."},
+ {t:'fix',q:"“we used to work in Dubai” — only one is right:",opts:[{az:"kinna nishteghel fee Dubai",ar:"كِنّا نِشْتِغِلْ فِيْ دُبَيْ"},{az:"kinna ishtaghalna fee Dubai",ar:"كِنّا اِشْتَغَلْنا فِيْ دُبَيْ"},{az:"kaan nishteghel fee Dubai",ar:"كانْ نِشْتِغِلْ فِيْ دُبَيْ"},{az:"banishteghel fee Dubai",ar:"بَنِشْتِغِلْ فِيْ دُبَيْ"}],a:0,why:"kaan is conjugated too (kinna = we were) and the verb after it stays present."},
  {t:'say',q:"they were eating",ans:{az:"kaanaw yaakloon",ar:"كانوا ياكْلونْ"}},
  {t:'mcq',q:"“you (m) were”",opts:[{az:"kint",ar:"كِنِتْ"},{az:"kaanat",ar:"كانَتْ"},{az:"kinna",ar:"كِنّا"},{az:"kaanaw",ar:"كانوا"}],a:0},
 {t:'gap',q:"she was sleeping",s:{az:"___ targud",ar:"___ تَرْقُدْ"},opts:[{az:"kaanat",ar:"كانَتْ"},{az:"kaan",ar:"كانْ"},{az:"kint",ar:"كِنِتْ"},{az:"kaanaw",ar:"كانوا"}],a:0},
@@ -1881,7 +1950,7 @@ ex:[
  {t:'say',q:"if you're tired, sleep",ans:{az:"edha ta3baan, irgid",ar:"إذا تَعْبانْ، اِرْقِدْ"}},
  {t:'mcq',q:"“if I go to the mall…”",opts:[{az:"edha ri7t el mall",ar:"إذا رِحِتْ المولْ"},{az:"law ri7t el mall",ar:"لو رِحِتْ المولْ"},{az:"edha el mall",ar:"إذا المولْ"},{az:"ma ri7t el mall",ar:"ما رِحِتْ المولْ"}],a:0},
 {t:'build',q:"if you're free tomorrow, we'll go to the desert",ans:{az:"edha faadi baacher, banroo7 el barr",ar:"إذا فاضي باچِرْ، بَنْروحْ البَرّ"},extra:[{az:"law",ar:"لو"}]},
- {t:'gap',q:"if it rains, I'll stay home",s:{az:"edha taa7 matar, ___ fee el bait",ar:"إذا طاحْ مَطَرْ، ___ فِيْ البِيْتْ"},opts:[{az:"bag3ad",ar:"بَقْعَدْ"},{az:"ag3ad",ar:"أقْعَدْ"},{az:"g3adt",ar:"قْعَدْتْ"},{az:"kint ag3ad",ar:"كِنِتْ أقْعَدْ"}],a:0,why:"The result of a real “if” is a plain future: b‑."}]},
+ {t:'gap',q:"if I have time, I'll go to the mall",s:{az:"edha 3indi wagt, ___ el mall",ar:"إذا عِنْدي وَقِتْ، ___ المولْ"},opts:[{az:"baseer",ar:"بَسيرْ"},{az:"aseer",ar:"أسيرْ"},{az:"sirt",ar:"سِرْتْ"},{az:"kint aseer",ar:"كِنِتْ أسيرْ"}],a:0,why:"The result of a real “if” is a plain future: b‑."}]},
 
 {id:"greet",t:"Greetings & courtesy",drill:{gen:'phrase',theme:"Greetings (A1)"},sub:"the full set (whole phrases)",
 words:[
@@ -1907,7 +1976,7 @@ ex:[
  {t:'say',q:"how are you? (to a woman)",ans:{az:"esh7alech?",ar:"اِشْحالِچْ؟"}},
  {t:'en',q:{az:"hood hood",ar:"هودْ هودْ"},opts:["anyone home?","slowly, slowly","come in!","take care"],a:0,why:"Called out by a man as he walks into a house, so the women inside are warned."},
 {t:'match',pairs:[{az:"haih",ar:"هَيْه",en:"yes"},{az:"la",ar:"لا",en:"no"},{az:"aasif",ar:"آسِفْ",en:"sorry"},{az:"ma3a essalama",ar:"مَعَ السَّلامَة",en:"goodbye"},{az:"tsharrafna",ar:"تْشَرَّفْنا",en:"nice to meet you"}]},
- {t:'gap',q:"how are you? (to a woman)",s:{az:"___?",ar:"___؟"},opts:[{az:"esh7alech",ar:"اِشْحالِچْ"},{az:"esh7alek",ar:"اِشْحالَكْ"},{az:"esh7alkum",ar:"اِشْحالْكُمْ"}],a:0,why:"‑ek to a man, ‑ech to a woman, ‑kum to a group."}]},
+ {t:'gap',q:"how are you all? (to a group)",s:{az:"___?",ar:"___؟"},opts:[{az:"esh7alkum",ar:"اِشْحالْكُمْ"},{az:"esh7alek",ar:"اِشْحالَكْ"},{az:"esh7alech",ar:"اِشْحالِچْ"}],a:0,why:"‑ek to a man, ‑ech to a woman, ‑kum to a group."}]},
 
 {id:"weath",t:"Weather & small talk",drill:{gen:'phrase',theme:"Weather (A2 & B2)"},sub:"chunks for daily chat",
 words:[
@@ -1923,7 +1992,7 @@ ex:[
  {t:'say',q:"the weather is amazing today",ans:{az:"el jaw raw3a el youm",ar:"الجَوّ رَوْعَة اليومْ"}},
  {t:'mcq',q:"“summer”",opts:[{az:"sayf",ar:"صيْفْ"},{az:"shita",ar:"شِتا"},{az:"khareef",ar:"خَريفْ"},{az:"rabee3",ar:"رَبيعْ"}],a:0,why:"Emiratis also call the scorching high summer <b>el gaidh</b> (القَيْظ)."},
  {t:'say',q:"it's very hot today",ans:{az:"wayed 7arr el youm",ar:"وايِدْ حَرّ اليومْ"}},
- {t:'en',q:{az:"el jaw raw3a el youm",ar:"الجَوّ رَوْعَة اليومْ"},opts:["the weather is amazing today","the weather was amazing yesterday","the weather is too hot today","the weather will be nice tomorrow"],a:0},
+ {t:'en',q:{az:"7arr moot el youm",ar:"حَرّ موتْ اليومْ"},opts:["it's boiling hot today","someone died in the heat today","it was hot yesterday","it's a little warm today"],a:0,why:"<i>moot</i> (“death”) is just an intensifier: deadly hot = boiling hot."},
  {t:'mcq',q:"“rain”",opts:[{az:"matar",ar:"مَطَرْ"},{az:"7arr",ar:"حَرّ"},{az:"el jaw",ar:"الجَوّ"},{az:"raw3a",ar:"رَوْعَة"}],a:0},
  {t:'mcq',q:"“cloudy”",opts:[{az:"imghayyem",ar:"مْغَيِّمْ"},{az:"imghabber",ar:"مْغَبِّرْ"},{az:"rutooba",ar:"رُطوبَة"},{az:"dhabaab",ar:"ضْبابْ"}],a:0},
  {t:'say',q:"the weather is cold today",ans:{az:"el jaw baarid el youm",ar:"الجَوّ بارِدْ اليومْ"}},
@@ -1946,7 +2015,7 @@ ex:[
  {t:'en',q:{az:"a3teged enna…",ar:"أعْتِقِدْ إنّ…"},opts:["I think that…","honestly…","for me…","can I say…"],a:0},
  {t:'say',q:"I think the topic is important",ans:{az:"a3teged enna el mawdoo3 muhim",ar:"أعْتِقِدْ إنّ المَوْضوعْ مُهِمّ"}},
  {t:'mcq',q:"“this colour is nice”",opts:[{az:"hal loon 7elo",ar:"هاللّونْ حِلو"},{az:"haadha loon 7elo",ar:"هٰذا لونْ حِلو"},{az:"hal loon 7elwa",ar:"هاللّونْ حِلْوَة"},{az:"hal loon a7la",ar:"هاللّونْ أحْلى"}],a:0,why:"<i>haadha loon 7elo</i> = “this is a nice colour”; <i>a7la</i> = nicer; loon is masculine."},
- {t:'en',q:{az:"shoo rayek?",ar:"شُو رايَكْ؟"},opts:["what do you think?","what's your name?","what do you want?","what's going on?"],a:0},
+ {t:'en',q:{az:"el ray rayek",ar:"الرّايْ رايَكْ"},opts:["it's your call","that's my opinion","what's your opinion?","I don't agree with you"],a:0},
 {t:'gap',q:"what do you think? (to a woman)",s:{az:"shoo ___?",ar:"شُو ___؟"},opts:[{az:"rayech",ar:"رايِچْ"},{az:"rayek",ar:"رايَكْ"},{az:"raykum",ar:"رايْكُمْ"}],a:0},
  {t:'build',q:"this colour looks nice on you (to a man)",ans:{az:"hal loon 7elo 3alaik",ar:"هاللّونْ حِلو عَلَيْكْ"},extra:[{az:"3alaich",ar:"عَلَيْچْ"}]}]},
 {id:"family",t:"Family & people",sub:"parents, siblings, kids",drill:{gen:'list',tag:'family',items:[
@@ -2007,7 +2076,7 @@ ex:[
  {t:'mcq',q:"“engineer”",opts:[{az:"muhandis",ar:"مُهَنْدِسْ"},{az:"doktoor",ar:"دُكْتورْ"},{az:"mudeer",ar:"مُديرْ"},{az:"mdarris",ar:"مْدَرِّسْ"}],a:0},
  {t:'say',q:"I'm at work",ans:{az:"ana fee el dawaam",ar:"أنا فِيْ الدَّوامْ"}},
 {t:'match',pairs:[{az:"mdarris",ar:"مْدَرِّسْ",en:"teacher"},{az:"doktoor",ar:"دُكْتورْ",en:"doctor"},{az:"muhandis",ar:"مُهَنْدِسْ",en:"engineer"},{az:"mudeer",ar:"مُديرْ",en:"manager"},{az:"mwadhdhaf",ar:"مْوَظَّفْ",en:"employee"}]},
- {t:'gap',q:"I go to work every day",s:{az:"aseer el ___ kil youm",ar:"أسيرْ الـ___ كِلْ يومْ"},opts:[{az:"dawaam",ar:"دَوامْ"},{az:"shareka",ar:"شَرِكَة"},{az:"mudeer",ar:"مُديرْ"},{az:"ijtimaa3",ar:"اِجْتِماعْ"}],a:0},
+ {t:'gap',q:"the manager is busy today",s:{az:"el ___ mashghool el youm",ar:"الـ___ مَشْغولْ اليومْ"},opts:[{az:"mudeer",ar:"مُديرْ"},{az:"dawaam",ar:"دَوامْ"},{az:"shareka",ar:"شَرِكَة"},{az:"ijtimaa3",ar:"اِجْتِماعْ"}],a:0},
  {t:'build',q:"I have a meeting with the manager today",ans:{az:"3indi ijtimaa3 wiya el mudeer el youm",ar:"عِنْدي اِجْتِماعْ وِيا المُديرْ اليومْ"},extra:[{az:"fee",ar:"فِيْ"}]}]},
 
 {id:"fillers",t:"Filler words & flow",sub:"sound natural, not textbook",drill:{gen:'list',tag:'fillers',items:[
@@ -2087,12 +2156,12 @@ ex:[
  {t:'mcq',q:"“half”",opts:[{az:"nuss",ar:"نُصّ"},{az:"rubu3",ar:"رُبِعْ"},{az:"miya",ar:"مِيَة"},{az:"alf",ar:"ألِفْ"}],a:0},
  {t:'say',q:"I'm thirty years old",ans:{az:"3umri thalatheen sana",ar:"عُمْري ثْلاثينْ سَنَة"}},
  {t:'mcq',q:"“fifty”",opts:[{az:"khamseen",ar:"خَمْسينْ"},{az:"khams",ar:"خَمْسْ"},{az:"3ishreen",ar:"عِشْرينْ"},{az:"miya",ar:"مِيَة"}],a:0},
- {t:'say',q:"how much is this?",ans:{az:"bkam haadha?",ar:"بْكَمْ هٰذا؟"}},
+ {t:'say',q:"how much is this car?",ans:{az:"bkam hal sayyaara?",ar:"بْكَمْ هالسَّيّارَة؟"}},
  {t:'say',q:"it's half past seven",ans:{az:"essaa3a sab3a wo nuss",ar:"السّاعَة سَبْعَة وْ نُصّ"}},
  {t:'match',pairs:[{az:"3ishreen",ar:"عِشْرينْ",en:"20"},{az:"thalatheen",ar:"ثْلاثينْ",en:"30"},{az:"khamseen",ar:"خَمْسينْ",en:"50"},{az:"miya",ar:"مِيَة",en:"100"},{az:"alf",ar:"ألِفْ",en:"1000"}]},
  {t:'mcq',q:"Counting an object you use the short form. “five dirhams” =",opts:[{az:"khams daraahim",ar:"خَمْسْ دَراهِمْ"},{az:"khamsa daraahim",ar:"خَمْسَة دَراهِمْ"},{az:"khamseen dirham",ar:"خَمْسينْ دِرْهَمْ"},{az:"khamsa dirham",ar:"خَمْسَة دِرْهَمْ"}],a:0},
 {t:'gap',q:"it's a quarter past three",s:{az:"essaa3a thalatha wo ___",ar:"السّاعَة ثَلاثَة وْ ___"},opts:[{az:"rubu3",ar:"رُبِعْ"},{az:"nuss",ar:"نُصّ"},{az:"thalath",ar:"ثَلاثْ"},{az:"3ashar",ar:"عَشَرْ"}],a:0},
- {t:'build',q:"I have twenty dirhams",ans:{az:"3indi 3ishreen dirham",ar:"عِنْدي عِشْرينْ دِرْهَمْ"},extra:[{az:"daraahim",ar:"دَراهِمْ"}],why:"From 11 up the noun stays singular: 3ishreen dirham, not daraahim."}]},
+ {t:'build',q:"I have fifty dirhams",ans:{az:"3indi khamseen dirham",ar:"عِنْدي خَمْسينْ دِرْهَمْ"},extra:[{az:"daraahim",ar:"دَراهِمْ"}],why:"From 11 up the noun stays singular: khamseen dirham, not daraahim."}]},
 
 {id:"prog",t:"Right now (‑ing)",sub:"gaa3id + verb",drill:{gen:'list',tag:'progressive',items:[
  {en:"I'm eating right now",ar:"أنا قاعِدْ آكِلْ الحِيْنْ",az:"ana gaa3id aakil el7een"},
@@ -2271,7 +2340,7 @@ ex:[
  {t:'say',q:"I work as much as I can",ans:{az:"ashteghel 3ala gadd ma agdar",ar:"أشْتِغِلْ عَلى قَدّ ما أقْدَرْ"}},
  {t:'mcq',q:"“the more…, the more…”",opts:[{az:"kil ma… kil ma",ar:"كِلْ ما… كِلْ ما"},{az:"3ala 7asab",ar:"عَلى حَسَبْ"},{az:"ma3a enna",ar:"مَعَ إنّ"},{az:"la7add",ar:"لَحَدّ"}],a:0},
  {t:'say',q:"it depends on the weather",ans:{az:"3ala 7asab el jaw",ar:"عَلى حَسَبْ الجَوّ"}},
-{t:'gap',q:"it depends on the weather",s:{az:"3ala ___ el jaw",ar:"عَلى ___ الجَوّ"},opts:[{az:"7asab",ar:"حَسَبْ"},{az:"gadd",ar:"قَدّ"},{az:"tool",ar:"طولْ"},{az:"fikra",ar:"فِكْرَة"}],a:0},
+{t:'gap',q:"it depends on the traffic",s:{az:"3ala ___ el za7ma",ar:"عَلى ___ الزَّحْمَة"},opts:[{az:"7asab",ar:"حَسَبْ"},{az:"gadd",ar:"قَدّ"},{az:"tool",ar:"طولْ"},{az:"fikra",ar:"فِكْرَة"}],a:0},
  {t:'build',q:"the more you read, the more you understand",ans:{az:"kil ma tigra, kil ma tifham",ar:"كِلْ ما تِقْرا، كِلْ ما تِفْهَمْ"},extra:[{az:"3ala",ar:"عَلى"}]}]},
 
 {id:"worktalk",t:"Workplace & business",sub:"manager, meeting, leave, promotion",drill:{gen:'list',tag:'work',items:[
@@ -2340,9 +2409,307 @@ ex:[
 {t:'match',pairs:[{az:"sakker",ar:"سَكِّرْ",en:"close / turn off!"},{az:"kabber",ar:"كَبِّرْ",en:"make bigger!"},{az:"nazzel",ar:"نَزِّلْ",en:"download!"},{az:"chayyek",ar:"چَيِّكْ",en:"check!"},{az:"tfaddal",ar:"تْفَضَّلْ",en:"go ahead"}]},
  {t:'gap',q:"I can't hear you well, the sound keeps cutting out",s:{az:"ma asma3ak zain, el soat ___",ar:"ما أسْمَعَكْ زِيْنْ، الصّوتْ ___"},opts:[{az:"ygatti3",ar:"يْقَطِّعْ"},{az:"waadhi7",ar:"واضِحْ"},{az:"yishteghel",ar:"يِشْتِغِلْ"},{az:"mawjood",ar:"مَوْجودْ"}],a:0},
  {t:'build',q:"can you share the screen?",ans:{az:"mumkin tshaarik el shaasha?",ar:"مُمْكِنْ تْشارِكْ الشّاشَة؟"},extra:[{az:"ashaarik",ar:"أشارِكْ"}]}]},
+
+{id:"suffix",t:"Endings for all 8 persons",sub:"my, me, with me, for me, mine",drill:{gen:'suffix'},
+words:[
+ {en:"my / me",ar:"ـي / ـني",az:"-i / -ni"},{en:"your / you (m)",ar:"ـَكْ",az:"-ak"},{en:"your / you (f)",ar:"ـِچْ",az:"-ich"},
+ {en:"his / him / it",ar:"ـَه",az:"-ah"},{en:"her / it (f)",ar:"ـها",az:"-ha"},{en:"our / us",ar:"ـنا",az:"-na"},
+ {en:"your / you (pl)",ar:"ـكُمْ",az:"-kum"},{en:"their / them",ar:"ـهُمْ",az:"-hum"},
+ {en:"with me / with you (m) / with you (f)",ar:"وِيايْ / وِياكْ / وِياچْ",az:"wiyaay / wiyaak / wiyaach"},
+ {en:"for me / for you (m) / for him",ar:"لي / لَكْ / لَه",az:"li / lak / lah"},
+ {en:"mine / yours (m) / yours (f)",ar:"حَقّي / حَقَّكْ / حَقِّچْ",az:"7aggi / 7aggak / 7aggich"},
+ {en:"key",ar:"مِفْتاحْ",az:"muftaa7"},{en:"far",ar:"بَعيدْ",az:"ba3eed"}],
+html:`<p class="lead">You met six endings in A1. Here is the <b>full set of eight</b> — and the trick: the <b>same</b> endings glue onto nouns, onto <b>3ind</b>, onto little words like <b>wiya</b> (with) and <b>li</b> (for), and onto verbs.</p>
+<table class="matrix"><tr><td class="p"></td><td class="p">house</td><td class="p">have</td><td class="p">with</td><td class="p">he sees…</td></tr>
+<tr><td class="p">I / me</td><td class="azc">bait<b>i</b></td><td class="azc">3ind<b>i</b></td><td class="azc">wiyaa<b>y</b></td><td class="azc">yshoof<b>ni</b></td></tr>
+<tr><td class="p">you (m)</td><td class="azc">bait<b>ak</b></td><td class="azc">3ind<b>ak</b></td><td class="azc">wiyaa<b>k</b></td><td class="azc">yshoof<b>ak</b></td></tr>
+<tr><td class="p">you (f)</td><td class="azc">bait<b>ich</b></td><td class="azc">3ind<b>ich</b></td><td class="azc">wiyaa<b>ch</b></td><td class="azc">yshoof<b>ich</b></td></tr>
+<tr><td class="p">he / him</td><td class="azc">bait<b>ah</b></td><td class="azc">3ind<b>ah</b></td><td class="azc">wiyaa<b>h</b></td><td class="azc">yshoof<b>ah</b></td></tr>
+<tr><td class="p">she / her</td><td class="azc">bait<b>ha</b></td><td class="azc">3ind<b>ha</b></td><td class="azc">wiyaa<b>ha</b></td><td class="azc">yshoof<b>ha</b></td></tr>
+<tr><td class="p">we / us</td><td class="azc">bait<b>na</b></td><td class="azc">3ind<b>na</b></td><td class="azc">wiyaa<b>na</b></td><td class="azc">yshoof<b>na</b></td></tr>
+<tr><td class="p">you (pl)</td><td class="azc">bait<b>kum</b></td><td class="azc">3ind<b>kum</b></td><td class="azc">wiyaa<b>kum</b></td><td class="azc">yshoof<b>kum</b></td></tr>
+<tr><td class="p">they / them</td><td class="azc">bait<b>hum</b></td><td class="azc">3ind<b>hum</b></td><td class="azc">wiyaa<b>hum</b></td><td class="azc">yshoof<b>hum</b></td></tr></table>
+<div class="callout b">Only one switch: “me” on a <b>verb</b> is <b>-ni</b> (yshoof<b>ni</b>, 3at<b>ni</b> = give me), while “my” on a noun is <b>-i</b> (bait<b>i</b>).</div>
+${G("تَعالْ وِيايْ","ta3aal wiyaay","come with me")}
+${G("هٰذا لَكْ","haadha lak","this is for you (to a man)")}
+${G("هٰذا حَقِّچْ؟","haadha 7aggich?","is this yours? (to a woman)")}
+<div class="callout g"><b>7ag</b> is the everyday Emirati “belonging to”: <i>haadha 7aggi</i> = this is mine, <i>el sayyaara 7ag ubooy</i> = the car is my dad's. Kids use it all day.</div>
+${G("بِيْتْكُمْ بَعيدْ؟","baitkum ba3eed?","is your (pl) house far?")}
+${G("يْشوفْنا كِلْ يومْ","yshoofna kil youm","he sees us every day")}`,
+ex:[
+ {t:'mcq',q:"“your house” (to a woman)",opts:[{az:"baitich",ar:"بِيْتِچْ"},{az:"baitak",ar:"بِيْتَكْ"},{az:"baitkum",ar:"بِيْتْكُمْ"},{az:"baitha",ar:"بِيْتْها"}],a:0},
+ {t:'mcq',q:"“you all have”",opts:[{az:"3indkum",ar:"عِنْدْكُمْ"},{az:"3indhum",ar:"عِنْدْهُمْ"},{az:"3indna",ar:"عِنْدْنا"},{az:"3indak",ar:"عِنْدَكْ"}],a:0},
+ {t:'say',q:"come with me! (to a man)",ans:{az:"ta3aal wiyaay",ar:"تَعالْ وِيايْ"}},
+ {t:'say',q:"this is for you (to a man)",ans:{az:"haadha lak",ar:"هٰذا لَكْ"}},
+ {t:'say',q:"he sees us",ans:{az:"yshoofna",ar:"يْشوفْنا"}},
+ {t:'gap',q:"is this yours? (to a woman)",s:{az:"haadha ___?",ar:"هٰذا ___؟"},opts:[{az:"7aggich",ar:"حَقِّچْ"},{az:"7aggak",ar:"حَقَّكْ"},{az:"7aggi",ar:"حَقّي"},{az:"7agha",ar:"حَقْها"}],a:0},
+ {t:'en',q:{az:"3indich wagt?",ar:"عِنْدِچْ وَقِتْ؟"},opts:["do you (f) have time?","do you (m) have time?","does she have time?","I don't have time"],a:0},
+ {t:'fix',q:"“they're with us” — only one is right:",opts:[{az:"hum wiyaana",ar:"هُمْ وِيانا"},{az:"hum wiya e7na",ar:"هُمْ وِيا إحْنا"},{az:"hum wiyaahum",ar:"هُمْ وِياهُمْ"},{az:"hum ma3 e7na",ar:"هُمْ مَعْ إحْنا"}],a:0,why:"After wiya (and 3ind, li, 7ag) the person is an <b>ending</b>, never a free pronoun. <i>ma3</i> is Fus7a-flavoured; Emiratis say <i>wiya</i>."},
+ {t:'say',q:"their house is far",ans:{az:"baithum ba3eed",ar:"بِيْتْهُمْ بَعيدْ"}},
+ {t:'gap',q:"he sees me every day",s:{az:"___ kil youm",ar:"___ كِلْ يومْ"},opts:[{az:"yshoofni",ar:"يْشوفْني"},{az:"yshoofi",ar:"يْشوفي"},{az:"ashoofah",ar:"أشوفَه"},{az:"yshoofah",ar:"يْشوفَه"}],a:0,why:"“me” on a verb is ‑ni, not ‑i."},
+ {t:'match',q:"Match each ending to its person",pairs:[{az:"-ich",ar:"ـِچْ",en:"you / your (f)"},{az:"-kum",ar:"ـكُمْ",en:"you / your (pl)"},{az:"-hum",ar:"ـهُمْ",en:"they / their"},{az:"-na",ar:"ـنا",en:"we / our"},{az:"-ni",ar:"ـني",en:"me (on a verb)"}]},
+ {t:'say',q:"is your (pl) key here?",ans:{az:"muftaa7kum hini?",ar:"مِفْتاحْكُمْ هِني؟"}},
+ {t:'build',q:"this book is mine, not yours (m)",ans:{az:"haadha el kitaab 7aggi, mub 7aggak",ar:"هٰذا الكِتابْ حَقّي، مُبْ حَقَّكْ"},extra:[{az:"7aggah",ar:"حَقَّه"}]}]},
+
+{id:"kids",t:"Talking with kids",sub:"come here, stop, faster, let's eat",drill:{gen:'kids'},
+words:[
+ {en:"child / kids (Emirati)",ar:"ياهِلْ / يَهّالْ",az:"yaahil / yahhaal"},
+ {en:"come here! (boy / girl / kids)",ar:"تَعالْ / تَعالي / تَعالوا هِني",az:"ta3aal / ta3aali / ta3aalaw hini"},
+ {en:"stop it! enough!",ar:"بَسْ! خَلاصْ!",az:"bas! khalaas!"},{en:"stop! stand still!",ar:"اوْقَفْ!",az:"ogaf!"},
+ {en:"come on, faster!",ar:"يَلّا، بْسُرْعَة!",az:"yalla, bsur3a!"},{en:"slowly",ar:"شْوَيْ شْوَيْ",az:"shway shway"},
+ {en:"bring it here",ar:"ييبَه هِني",az:"yeebah hini"},{en:"take it there",ar:"وَدّيه هِناكْ",az:"waddeeh hinaak"},
+ {en:"put it here",ar:"حُطَّه هِني",az:"7ottah hini"},{en:"take it (here you go)",ar:"خِذَه",az:"khidhah"},
+ {en:"give me / give it to me",ar:"عَطْني / عَطْني إيّاهْ",az:"3atni / 3atni iyyaah"},
+ {en:"this is mine · I have this",ar:"هٰذا حَقّي · عِنْدي هٰذا",az:"haadha 7aggi · 3indi haadha"},
+ {en:"what do you want?",ar:"شُو تْبا؟",az:"shoo taba?"},{en:"are you hungry?",ar:"إنْتَ يوعانْ؟",az:"enta yoo3aan?"},
+ {en:"thirsty",ar:"عَطْشانْ",az:"3atshaan"},
+ {en:"let's eat! / let's play!",ar:"يَلّا ناكِلْ! / يَلّا نِلْعَبْ!",az:"yalla naakil! / yalla nil3ab!"},
+ {en:"careful!",ar:"دِيرْ بالَكْ!",az:"diir baalak!"},{en:"don't touch!",ar:"لا تِلْمِسْ!",az:"la tilmis!"},
+ {en:"don't cry",ar:"لا تْصيحْ",az:"la tseeh"},{en:"get up! (boy / girl)",ar:"قومْ! / قومي!",az:"goom! / goomi!"},
+ {en:"well done! (boy / girl)",ar:"شاطِرْ! / شاطْرَة!",az:"shaatir! / shaatra!"},{en:"great job! (Emirati)",ar:"كَفو!",az:"kafu!"},
+ {en:"hand / your hand",ar:"إيدْ / إيدَكْ",az:"eed / eedak"},{en:"sandals / shoes",ar:"نَعالْ",az:"na3aal"},{en:"outside",ar:"بَرّا",az:"barra"}],
+html:`<p class="lead">Talk with a child is <b>orders, “let's”, short questions and praise</b>. You already own every piece — this lesson just snaps them together.</p>
+<h3>1 · Orders: boy · girl · kids</h3>
+<table class="matrix"><tr><td class="p">come!</td><td class="azc">ta3aal</td><td class="azc">ta3aal<b>i</b></td><td class="azc">ta3aal<b>aw</b></td></tr>
+<tr><td class="p">sit!</td><td class="azc">ig3ad</td><td class="azc">ig3ad<b>i</b></td><td class="azc">ig3ad<b>aw</b></td></tr>
+<tr><td class="p">bring!</td><td class="azc">yeeb</td><td class="azc">yeeb<b>i</b></td><td class="azc">yeeb<b>aw</b></td></tr>
+<tr><td class="p">eat!</td><td class="azc">kil</td><td class="azc">kil<b>i</b></td><td class="azc">kil<b>aw</b></td></tr>
+<tr><td class="p">get up!</td><td class="azc">goom</td><td class="azc">goom<b>i</b></td><td class="azc">goom<b>aw</b></td></tr></table>
+${G("تَعالْ هِني","ta3aal hini","come here! (to a boy)")}
+${G("اِقْعَدي هِني","ig3adi hini","sit here! (to a girl)")}
+<h3>2 · “it” on an order</h3>
+<div class="callout b">Glue <b>-ah</b> (“it/him”) to the order: <b>yeeb → yeebah</b> (bring it), <b>7ott → 7ottah</b> (put it), <b>khidh → khidhah</b> (take it). An order ending in ‑i stretches it: <b>waddi</b> (take somewhere) → <b>waddeeh</b>. “Give me” is <b>3atni</b>; “give it to me” adds <b>iyyaah</b>.</div>
+${G("ييبَه هِني","yeebah hini","bring it here")}
+${G("وَدّيه هِناكْ","waddeeh hinaak","take it there")}
+<h3>3 · “Let's …” = yalla + the we-form</h3>
+${G("يَلّا ناكِلْ!","yalla naakil!","let's eat!")}
+${G("يَلّا نِلْعَبْ بَرّا!","yalla nil3ab barra!","let's play outside!")}
+<h3>4 · Questions = a statement with a rising voice</h3>
+${G("إنْتَ يوعانْ؟","enta yoo3aan?","are you hungry? (to a boy)")}
+${G("تْبا مايْ؟","taba maay?","do you want water?")}
+${G("شُو تْبا؟","shoo taba?","what do you want?")}
+<h3>5 · Don't = la + the you-form</h3>
+${G("لا تِلْمِسْ! حارّ","la tilmis! 7aarr","don't touch! it's hot")}
+${G("لا تْصيحْ، حَبيبي","la tseeh, 7abeebi","don't cry, sweetie")}
+<div class="callout g">Praise like a local: <b>shaatir!</b> (to a girl <b>shaatra!</b>), <b>kafu!</b>, <b>zain!</b> “Stop it” is <b>bas!</b> or <b>khalaas!</b>; “stop right there” is <b>ogaf!</b>. Emiratis call a child <b>yaahil</b> (kids: <b>yahhaal</b>); your own kids are <b>3yaali</b>.</div>`,
+ex:[
+ {t:'mcq',q:"“come here!” (to a girl)",opts:[{az:"ta3aali hini",ar:"تَعالي هِني"},{az:"ta3aal hini",ar:"تَعالْ هِني"},{az:"ta3aalaw hini",ar:"تَعالوا هِني"},{az:"tiyeen hini",ar:"تِيينْ هِني"}],a:0,why:"An order to a girl adds ‑i; to a group ‑aw. <i>tiyeen</i> is “you (f) come” — a statement, not an order."},
+ {t:'say',q:"bring it here (to a boy)",ans:{az:"yeebah hini",ar:"ييبَه هِني"}},
+ {t:'say',q:"let's eat!",ans:{az:"yalla naakil!",ar:"يَلّا ناكِلْ!"}},
+ {t:'say',q:"are you hungry? (to a boy)",ans:{az:"enta yoo3aan?",ar:"إنْتَ يوعانْ؟"}},
+ {t:'gap',q:"take it there (to a boy)",s:{az:"___ hinaak",ar:"___ هِناكْ"},opts:[{az:"waddeeh",ar:"وَدّيه"},{az:"yeebah",ar:"ييبَه"},{az:"ta3aal",ar:"تَعالْ"},{az:"3atni",ar:"عَطْني"}],a:0,why:"<i>waddi</i> = take somewhere (away from you); <i>yeeb</i> = bring (towards you)."},
+ {t:'mcq',q:"“let's play!”",opts:[{az:"yalla nil3ab!",ar:"يَلّا نِلْعَبْ!"},{az:"yalla il3ab!",ar:"يَلّا اِلْعَبْ!"},{az:"yalla yil3ab!",ar:"يَلّا يِلْعَبْ!"},{az:"yalla al3ab!",ar:"يَلّا ألْعَبْ!"}],a:0,why:"“Let's” = yalla + the <b>we</b>-form (n‑). <i>il3ab</i> is “play!” (an order); <i>al3ab</i> is “I play”."},
+ {t:'say',q:"what do you want? (to a boy)",ans:{az:"shoo taba?",ar:"شُو تْبا؟"}},
+ {t:'fix',q:"“this is mine” — only one is right:",opts:[{az:"haadha 7aggi",ar:"هٰذا حَقّي"},{az:"haadha ana",ar:"هٰذا أنا"},{az:"haadha 7ag ana",ar:"هٰذا حَقّ أنا"},{az:"haadha 3indi ana",ar:"هٰذا عِنْدي أنا"}],a:0,why:"7ag takes the ending: 7agg<b>i</b> = mine. <i>haadha ana</i> = “this is me”."},
+ {t:'en',q:{az:"yalla, bsur3a!",ar:"يَلّا، بْسُرْعَة!"},opts:["come on, faster!","come on, slowly!","let's go home!","stop it, enough!"],a:0},
+ {t:'say',q:"don't touch! (to a boy)",ans:{az:"la tilmis!",ar:"لا تِلْمِسْ!"}},
+ {t:'say',q:"wash your hands! (to a boy)",ans:{az:"ghassil eedak!",ar:"غَسِّلْ إيدَكْ!"}},
+ {t:'gap',q:"don't cry, sweetie (to a boy)",s:{az:"la ___, 7abeebi",ar:"لا ___، حَبيبي"},opts:[{az:"tseeh",ar:"تْصيحْ"},{az:"tseeheen",ar:"تْصيحينْ"},{az:"yseeh",ar:"يْصيحْ"},{az:"aseeh",ar:"أصيحْ"}],a:0,why:"la + the “you (m)” form. To a girl it would be <i>la tseeheen</i>."},
+ {t:'match',q:"Match the phrase to its meaning",pairs:[{az:"bas!",ar:"بَسْ!",en:"stop it!"},{az:"diir baalak!",ar:"دِيرْ بالَكْ!",en:"careful!"},{az:"shaatir!",ar:"شاطِرْ!",en:"well done!"},{az:"shway shway",ar:"شْوَيْ شْوَيْ",en:"slowly"},{az:"goom!",ar:"قومْ!",en:"get up!"}]},
+ {t:'say',q:"put on your sandals (to a boy)",ans:{az:"ilbas na3aalak",ar:"اِلْبَسْ نَعالَكْ"}},
+ {t:'build',q:"come here and give me your hand (to a boy)",ans:{az:"ta3aal hini wo 3atni eedak",ar:"تَعالْ هِني وْ عَطْني إيدَكْ"},extra:[{az:"yeeb",ar:"ييبْ"}]}]},
+
+{id:"kids2",t:"Kids II: rules, deals & bedtime",sub:"if you…, let him…, why?, I'm proud of you",drill:{gen:'list',tag:'with kids',items:[
+ {en:"if you finish your food, we'll go to the park",ar:"إذا خَلَّصْتْ أكْلَكْ، بَنْروحْ الحَديقَة",az:"edha khallast aklak, banroo7 el 7adeega"},
+ {en:"don't fight! (to kids)",ar:"لا تِتْعارْكونْ!",az:"la tit3aarkoon!"},
+ {en:"give your brother some",ar:"عَطِ أخوكْ شْوَيْ",az:"3ati akhook shway"},
+ {en:"say sorry to your sister",ar:"قولْ لِأُخْتَكْ آسِفْ",az:"gool l-okhtak aasif"},
+ {en:"that's it — bedtime",ar:"خَلاصْ، وَقِتْ النّومْ",az:"khalaas, wagt el noom"},
+ {en:"brush your teeth",ar:"فَرِّشْ أسْنانَكْ",az:"farrish asnaanak"},
+ {en:"what's wrong? why are you crying?",ar:"شُو فيكْ؟ لَيْشْ تْصيحْ؟",az:"shoo feek? laish tseeh?"},
+ {en:"where does it hurt?",ar:"وِيْنْ يْعَوْرَكْ؟",az:"wain y3awrak?"},
+ {en:"never mind, it's ok",ar:"مَعْلَيْشْ، عادي",az:"ma3laish, 3aadi"},
+ {en:"I'm proud of you",ar:"أنا فَخورْ فيكْ",az:"ana fakhoor feek"},
+ {en:"let me see",ar:"خَلّني أشوفْ",az:"khallni ashoof"},
+ {en:"let him play",ar:"خَلَّه يِلْعَبْ",az:"khallah yil3ab"},
+ {en:"hold my hand",ar:"اِمْسِكْ إيدي",az:"imsik eedi"},
+ {en:"wait a bit",ar:"تْرَيّا شْوَيْ",az:"trayya shway"},
+ {en:"lower your voice",ar:"وَطِّ صوتَكْ",az:"watti soatak"},
+ {en:"enjoy your meal!",ar:"بِالعافْيَة!",az:"bil3aafya!"}]},
+words:[
+ {en:"if you finish…, we'll…",ar:"إذا خَلَّصْتْ…، بَنْ…",az:"edha khallast…, ban…"},
+ {en:"let me / let him / let her",ar:"خَلّني / خَلَّه / خَلّها",az:"khallni / khallah / khallha"},
+ {en:"why?",ar:"لَيْشْ؟",az:"laish?"},{en:"what's wrong with you?",ar:"شُو فيكْ؟",az:"shoo feek?"},
+ {en:"to fight (each other)",ar:"يِتْعارَكْ",az:"yit3aarak"},{en:"to hurt (it hurts me)",ar:"يْعَوِّرْني",az:"y3awwirni"},
+ {en:"park",ar:"الحَديقَة",az:"el 7adeega"},{en:"sweets",ar:"حَلاوَة",az:"7alaawa"},{en:"bedtime",ar:"وَقِتْ النّومْ",az:"wagt el noom"},
+ {en:"teeth",ar:"أسْنانْ",az:"asnaan"},{en:"voice",ar:"صوتْ",az:"soat"},{en:"proud of you (m)",ar:"فَخورْ فيكْ",az:"fakhoor feek"},
+ {en:"wait! (Emirati)",ar:"تْرَيّا!",az:"trayya!"},{en:"never mind",ar:"مَعْلَيْشْ",az:"ma3laish"}],
+html:`<p class="lead">Past the basics, kid-talk is <b>deals</b> (“if you…”), <b>permission</b> (“let him…”), <b>comfort</b> and <b>rules</b>. All four reuse grammar you have.</p>
+<h3>Deals: edha + past, then b‑future</h3>
+${G("إذا خَلَّصْتْ أكْلَكْ، بَنْروحْ الحَديقَة","edha khallast aklak, banroo7 el 7adeega","if you finish your food, we'll go to the park")}
+${G("إذا رَتَّبْتْ غُرْفْتَكْ، بَعْطيكْ حَلاوَة","edha rattabt ghurftak, ba3teek 7alaawa","if you tidy your room, I'll give you a sweet")}
+<div class="callout b">After <b>edha</b> Emiratis put the verb in the <b>past</b> even for the future (<i>edha khallast</i> = “if you finish”). The result is the plain <b>b‑</b> future.</div>
+<h3>Let…: khalli + ending + verb</h3>
+${G("خَلّني أشوفْ","khallni ashoof","let me see")}
+${G("خَلَّه يِلْعَبْ","khallah yil3ab","let him play")}
+<h3>Comfort & checking</h3>
+${G("شُو فيكْ؟ لَيْشْ تْصيحْ؟","shoo feek? laish tseeh?","what's wrong? why are you crying?")}
+${G("وِيْنْ يْعَوْرَكْ؟","wain y3awrak?","where does it hurt?")}
+${G("مَعْلَيْشْ، عادي. أنا فَخورْ فيكْ","ma3laish, 3aadi. ana fakhoor feek","never mind, it's ok. I'm proud of you")}
+<h3>Rules</h3>
+${G("لا تِتْعارْكونْ!","la tit3aarkoon!","don't fight! (to kids)")}
+${G("عَطِ أخوكْ شْوَيْ","3ati akhook shway","give your brother some")}
+<div class="callout g"><i>yit3aarak</i> is a “do it <b>to each other</b>” verb (t‑ + faa3al) — you'll meet the whole family in the root lessons. <i>trayya</i> (wait) is pure Emirati; you'll hear it constantly.</div>`,
+ex:[
+ {t:'say',q:"if you finish your food, we'll go to the park",ans:{az:"edha khallast aklak, banroo7 el 7adeega",ar:"إذا خَلَّصْتْ أكْلَكْ، بَنْروحْ الحَديقَة"}},
+ {t:'gap',q:"let him play",s:{az:"___ yil3ab",ar:"___ يِلْعَبْ"},opts:[{az:"khallah",ar:"خَلَّه"},{az:"khallni",ar:"خَلّني"},{az:"khallha",ar:"خَلّها"},{az:"khalaas",ar:"خَلاصْ"}],a:0},
+ {t:'mcq',q:"“don't fight!” (to two or more kids)",opts:[{az:"la tit3aarkoon!",ar:"لا تِتْعارْكونْ!"},{az:"la tit3aarak!",ar:"لا تِتْعارَكْ!"},{az:"la yit3aarkoon!",ar:"لا يِتْعارْكونْ!"},{az:"ma tit3aarkoon!",ar:"ما تِتْعارْكونْ!"}],a:0,why:"A ban uses <b>la</b> + the you‑form; to a group that form ends in ‑oon. <i>ma</i> would make it a plain statement (“you don't fight”)."},
+ {t:'say',q:"what's wrong? why are you crying? (to a boy)",ans:{az:"shoo feek? laish tseeh?",ar:"شُو فيكْ؟ لَيْشْ تْصيحْ؟"}},
+ {t:'en',q:{az:"wain y3awrak?",ar:"وِيْنْ يْعَوْرَكْ؟"},opts:["where does it hurt?","where are you going?","who hit you?","where's your toy?"],a:0},
+ {t:'say',q:"I'm proud of you (to a boy)",ans:{az:"ana fakhoor feek",ar:"أنا فَخورْ فيكْ"}},
+ {t:'gap',q:"if you tidy your room, I'll give you a sweet",s:{az:"edha rattabt ghurftak, ___ 7alaawa",ar:"إذا رَتَّبْتْ غُرْفْتَكْ، ___ حَلاوَة"},opts:[{az:"ba3teek",ar:"بَعْطيكْ"},{az:"a3teek",ar:"أعْطيكْ"},{az:"3ataitak",ar:"عَطيْتَكْ"},{az:"3atni",ar:"عَطْني"}],a:0,why:"The result of the deal is future: b‑ + a3ti + ‑k (you)."},
+ {t:'say',q:"that's it — bedtime",ans:{az:"khalaas, wagt el noom",ar:"خَلاصْ، وَقِتْ النّومْ"}},
+ {t:'fix',q:"“let me see” — only one is right:",opts:[{az:"khallni ashoof",ar:"خَلّني أشوفْ"},{az:"khalli ana ashoof",ar:"خَلّي أنا أشوفْ"},{az:"khallni shoof",ar:"خَلّني شوفْ"},{az:"khallni ashoofni",ar:"خَلّني أشوفْني"}],a:0,why:"khalli + the person as an ending (‑ni = me), then the verb in that person's form (ashoof = I see)."},
+ {t:'say',q:"hold my hand (to a boy)",ans:{az:"imsik eedi",ar:"اِمْسِكْ إيدي"}},
+ {t:'match',q:"Match the phrase to its meaning",pairs:[{az:"trayya shway",ar:"تْرَيّا شْوَيْ",en:"wait a bit"},{az:"ma3laish",ar:"مَعْلَيْشْ",en:"never mind"},{az:"bil3aafya!",ar:"بِالعافْيَة!",en:"enjoy your meal!"},{az:"watti soatak",ar:"وَطِّ صوتَكْ",en:"lower your voice"},{az:"farrish asnaanak",ar:"فَرِّشْ أسْنانَكْ",en:"brush your teeth"}]},
+ {t:'build',q:"give your brother some, please",ans:{az:"3ati akhook shway low sama7t",ar:"عَطِ أخوكْ شْوَيْ لو سَمَحْتْ"},extra:[{az:"akhooy",ar:"أخوي"}],why:"<i>akhook</i> = your brother; <i>akhooy</i> = my brother."}]},
+
+{id:"roots1",t:"Roots & patterns I: the big six",sub:"doer, done, place, job, machine, thing",drill:{gen:'root',pats:['faa3il','maf3ool','maf3al','fa33aal','fa33aala','fi3l','f3eel']},
+words:[
+ {en:"faa3il — the doer / ‑ing",ar:"فاعِلْ",az:"faa3il"},{en:"maf3ool — the done / ‑ed",ar:"مَفْعولْ",az:"maf3ool"},
+ {en:"maf3al(a) — the place",ar:"مَفْعَلْ · مَفْعَلَة",az:"maf3al · maf3ala"},{en:"fa33aal — the job",ar:"فَعّالْ",az:"fa33aal"},
+ {en:"fa33aala — the machine",ar:"فَعّالَة",az:"fa33aala"},
+ {en:"office · kitchen · restaurant",ar:"مَكْتَبْ · مَطْبَخْ · مَطْعَمْ",az:"maktab · matbakh · mat3am"},
+ {en:"cook · baker",ar:"طَبّاخْ · خَبّازْ",az:"tabbaakh · khabbaaz"},
+ {en:"washing machine · fridge · glasses",ar:"غَسّالَة · ثَلّاجَة · نَظّارَة",az:"ghassaala · thallaaja · nadhdhaara"},
+ {en:"open · broken · forbidden",ar:"مَفْتوحْ · مَكْسورْ · مَمْنوعْ",az:"maftoo7 · maksoor · mamnoo3"},
+ {en:"player · asleep",ar:"لاعِبْ · راقِدْ",az:"laa3ib · raagid"}],
+html:`<p class="lead">An Arabic word = a <b>root</b> (usually 3 consonants, carrying the meaning) poured into a <b>pattern</b> (carrying the role). Arabs call the pattern a <b>wazn</b> (وَزِنْ, “weight”) and write it with the dummy root <b>f · 3 · l</b> (فعل, “doing”): <i>maf3al</i> means “put the 1st root letter after ma‑, the 2nd and 3rd after it”. So k·t·b in maf3al → <b>maktab</b>. Learn six patterns and every new root gives you <b>six words for free</b>.</p>
+<table class="matrix"><tr><td class="p">pattern</td><td class="p">role</td><td class="p">k·t·b (write)</td><td class="p">t·b·kh (cook)</td></tr>
+<tr><td class="azc"><b>faa3il</b></td><td class="p">the doer</td><td class="azc">kaatib · writer</td><td class="azc">—</td></tr>
+<tr><td class="azc"><b>maf3ool</b></td><td class="p">the done</td><td class="azc">maktoob · written</td><td class="azc">matbookh · cooked</td></tr>
+<tr><td class="azc"><b>maf3al</b></td><td class="p">the place</td><td class="azc">maktab · office</td><td class="azc">matbakh · kitchen</td></tr>
+<tr><td class="azc"><b>fa33aal</b></td><td class="p">the job</td><td class="azc">—</td><td class="azc">tabbaakh · cook</td></tr></table>
+<div class="callout">Not every root fills every slot — a dash means Emiratis don't use that word. The patterns tell you how to <b>recognise and guess</b>; the drill only ever shows real words.</div>
+<h3>maf3al(a): where it happens</h3>
+${G("مَطْبَخْ · مَطْعَمْ · مَدْرَسَة · مَجْلِسْ","matbakh · mat3am · madrasa · majlis","kitchen (t·b·kh cook) · restaurant (t·3·m food) · school (d·r·s study) · majlis (j·l·s sit)")}
+<h3>fa33aal = the person who does it for a living · fa33aala = the machine that does it</h3>
+${G("خَبّازْ · طَبّاخْ","khabbaaz · tabbaakh","baker · cook")}
+${G("غَسّالَة · ثَلّاجَة · سَيّارَة","ghassaala · thallaaja · sayyaara","washing machine (wash) · fridge (ice) · car (the “goer”, from s·y·r go)")}
+<h3>faa3il & maf3ool: the doer and the done</h3>
+${G("الوَلَدْ راقِدْ وْ البابْ مَفْتوحْ","el walad raagid wo el baab maftoo7","the boy is asleep and the door is open")}
+${G("مَمْنوعْ!","mamnoo3!","not allowed! (m·n·3 forbid) — you'll say it to kids daily")}
+<div class="callout g">Habit to build: every new word, ask “what's the root?” — <i>mat3am</i> → t·3·m → so <i>ta3m</i> is “taste”. Then the drill below fires roots + patterns at you until it's automatic.</div>`,
+ex:[
+ {t:'mcq',q:"t·b·kh = cooking. The PLACE (maf3al) is…",opts:[{az:"matbakh",ar:"مَطْبَخْ"},{az:"tabbaakh",ar:"طَبّاخْ"},{az:"matbookh",ar:"مَطْبوخْ"},{az:"taabikh",ar:"طابِخْ"}],a:0,why:"ma‑ _ _ a _ = place. tabbaakh is the cook, matbookh is “cooked”."},
+ {t:'mcq',q:"kh·b·z = baking. The PROFESSION (fa33aal) is…",opts:[{az:"khabbaaz",ar:"خَبّازْ"},{az:"makhbaz",ar:"مَخْبَزْ"},{az:"khubz",ar:"خُبِزْ"},{az:"makhbooz",ar:"مَخْبوزْ"}],a:0},
+ {t:'en',q:{az:"ghassaala",ar:"غَسّالَة"},opts:["washing machine","laundry shop","washer (person)","washed"],a:0,why:"fa33aal<b>a</b> (with ‑a) = the machine; the shop is maghsala."},
+ {t:'mcq',q:"l·3·b = playing. A PLAYER (faa3il) is…",opts:[{az:"laa3ib",ar:"لاعِبْ"},{az:"mal3ab",ar:"مَلْعَبْ"},{az:"la3ba",ar:"لَعْبَة"},{az:"mal3oob",ar:"مَلْعوبْ"}],a:0},
+ {t:'gap',q:"the door is open",s:{az:"el baab ___",ar:"البابْ ___"},opts:[{az:"maftoo7",ar:"مَفْتوحْ"},{az:"muftaa7",ar:"مِفْتاحْ"},{az:"faati7",ar:"فاتِحْ"},{az:"mafta7",ar:"مَفْتَحْ"}],a:0,why:"maf3ool = the state something is left in. muftaa7 is the key (the tool)."},
+ {t:'mcq',q:"Which word is a PLACE?",opts:[{az:"mat3am",ar:"مَطْعَمْ"},{az:"tabbaakh",ar:"طَبّاخْ"},{az:"ma3roof",ar:"مَعْروفْ"},{az:"kaatib",ar:"كاتِبْ"}],a:0},
+ {t:'en',q:{az:"mamnoo3",ar:"مَمْنوعْ"},opts:["not allowed","a no-go zone","the one who forbids","forbidding"],a:0},
+ {t:'mcq',q:"sayyaara (car) and thallaaja (fridge) share the pattern…",opts:[{az:"fa33aala — the machine"},{az:"maf3ala — the place"},{az:"faa3ila — the doer"},{az:"maf3oola — the done"}],a:0},
+ {t:'match',q:"Match the word to its role",pairs:[{az:"maktab",ar:"مَكْتَبْ",en:"office (place)"},{az:"kaatib",ar:"كاتِبْ",en:"writer (doer)"},{az:"maktoob",ar:"مَكْتوبْ",en:"written (done)"},{az:"tabbaakh",ar:"طَبّاخْ",en:"cook (job)"},{az:"thallaaja",ar:"ثَلّاجَة",en:"fridge (machine)"}]},
+ {t:'say',q:"the boy is asleep",ans:{az:"el walad raagid",ar:"الوَلَدْ راقِدْ"}},
+ {t:'mcq',q:"d·r·s = studying. “school” (maf3ala) is…",opts:[{az:"madrasa",ar:"مَدْرَسَة"},{az:"mdarris",ar:"مْدَرِّسْ"},{az:"dars",ar:"دَرِسْ"},{az:"madroos",ar:"مَدْروسْ"}],a:0},
+ {t:'fix',q:"The cup is broken — which is right?",opts:[{az:"el koob maksoor",ar:"الكوبْ مَكْسورْ"},{az:"el koob kaasir",ar:"الكوبْ كاسِرْ"},{az:"el koob maksar",ar:"الكوبْ مَكْسَرْ"},{az:"el koob kassaar",ar:"الكوبْ كَسّارْ"}],a:0,why:"A state something ended up in = maf3ool. kaasir would be “the one who broke it”."},
+ {t:'build',q:"the cook is in the kitchen",ans:{az:"el tabbaakh fee el matbakh",ar:"الطَّبّاخْ فِيْ المَطْبَخْ"},extra:[{az:"matbookh",ar:"مَطْبوخْ"}]}]},
+
+{id:"roots2",t:"Verb families I: II · III · V · VI",sub:"make it happen, do it with, to yourself, to each other",drill:{gen:'root',pats:['II','mfa33il','V','III','VI']},
+words:[
+ {en:"II fa33al — make it happen",ar:"فَعَّلْ",az:"fa33al"},{en:"V tfa33al — to yourself",ar:"تْفَعَّلْ",az:"tfa33al"},
+ {en:"III faa3al — with / at someone",ar:"فاعَلْ",az:"faa3al"},{en:"VI tfaa3al — to each other",ar:"تْفاعَلْ",az:"tfaa3al"},
+ {en:"taught / learned",ar:"عَلَّمْ / تْعَلَّمْ",az:"3allam / t3allam"},{en:"put to bed",ar:"رَقَّدْ",az:"raggad"},
+ {en:"took out / downloaded",ar:"طَلَّعْ / نَزَّلْ",az:"talla3 / nazzal"},{en:"helped / tried / travelled",ar:"ساعَدْ / حاوَلْ / سافَرْ",az:"saa3ad / 7aawal / saafar"},
+ {en:"had dinner / had lunch",ar:"تْعَشّى / تْغَدّى",az:"t3ashsha / tghadda"},{en:"fought / raced (each other)",ar:"تْعارَكْ / تْسابَقْ",az:"t3aarak / tsaabag"},
+ {en:"teacher · assistant · closed",ar:"مْدَرِّسْ · مْساعِدْ · مْسَكَّرْ",az:"mdarris · msaa3id · msakkar"}],
+html:`<p class="lead">Verbs come in <b>families</b>. Take a basic verb and change its shape to shift the meaning — always the same way. These four shapes are the everyday ones.</p>
+<table class="matrix"><tr><td class="p">shape</td><td class="p">meaning shift</td><td class="p">example</td></tr>
+<tr><td class="azc"><b>fa33al</b> (II)<br>double the middle</td><td class="p">MAKE it happen</td><td class="azc">nizal (go down) → <b>nazzal</b> (bring down, download)<br>ragad (sleep) → <b>raggad</b> (put to bed)</td></tr>
+<tr><td class="azc"><b>tfa33al</b> (V)<br>t‑ + II</td><td class="p">do it to YOURSELF</td><td class="azc">3allam (teach) → <b>t3allam</b> (learn)<br>3asha (dinner) → <b>t3ashsha</b> (have dinner)</td></tr>
+<tr><td class="azc"><b>faa3al</b> (III)<br>long first vowel</td><td class="p">do it WITH / AT someone</td><td class="azc"><b>saa3ad</b> (help), <b>7aawal</b> (try), <b>saafar</b> (travel)</td></tr>
+<tr><td class="azc"><b>tfaa3al</b> (VI)<br>t‑ + III</td><td class="p">do it to EACH OTHER</td><td class="azc"><b>t3aarak</b> (fight each other), <b>tsaabag</b> (race each other)</td></tr></table>
+<div class="callout b">The present follows the shape: <b>II → y‑fa33il</b> (ydarris, yraggid), <b>V → yit‑fa33al</b> (yit3allam), <b>III → y‑faa3il</b> (ysaa3id), <b>VI → yit‑faa3al</b> (yit3aarak). Person prefixes work exactly like the verbs you know: a‑, t‑, y‑, n‑.</div>
+${G("أُمّي رَقَّدَتْ اليَهّالْ","ommi raggadat el yahhaal","my mum put the kids to bed")}
+${G("أتْعَلَّمْ عَرَبي","at3allam 3arabi","I'm learning Arabic")}
+${G("مُمْكِنْ تْساعِدْني؟","mumkin tsaa3idni?","can you help me?")}
+${G("لا تِتْعارْكونْ!","la tit3aarkoon!","don't fight (each other)!")}
+<h3>m‑ words: the person or the state</h3>
+<div class="callout g">Put <b>m‑</b> in front of a II/III verb and you get the <b>doer</b> (with ‑i‑) or the <b>done</b> (with ‑a‑): <b>mdarris</b> (teacher, the one who teaches), <b>msaa3id</b> (assistant), <b>msakkar</b> (closed — “made closed”), <b>mrattab</b> (tidy).</div>
+${G("المَحَلّ مْسَكَّرْ","el ma7all msakkar","the shop is closed")}`,
+ex:[
+ {t:'mcq',q:"3allam = he taught. “he learned” (V: do it to yourself) is…",opts:[{az:"t3allam",ar:"تْعَلَّمْ"},{az:"3ilim",ar:"عِلِمْ"},{az:"m3allim",ar:"مْعَلِّمْ"},{az:"ista3lam",ar:"اِسْتَعْلَمْ"}],a:0},
+ {t:'mcq',q:"ragad = he slept. “he put (the kid) to bed” (II) is…",opts:[{az:"raggad",ar:"رَقَّدْ"},{az:"raagad",ar:"راقَدْ"},{az:"traggad",ar:"تْرَقَّدْ"},{az:"raagid",ar:"راقِدْ"}],a:0,why:"Doubling the middle letter makes someone else do it: sleep → put to sleep."},
+ {t:'en',q:{az:"nazzalt el app",ar:"نَزَّلْتْ الأبْ"},opts:["I downloaded the app","I went down to the app","the app came down","I deleted the app"],a:0,why:"nizal = go down → nazzal = bring down / download."},
+ {t:'mcq',q:"Which shape means “to each other”?",opts:[{az:"tfaa3al (t3aarak)"},{az:"fa33al (darras)"},{az:"faa3al (saa3ad)"},{az:"tfa33al (t3allam)"}],a:0},
+ {t:'say',q:"I'm learning Arabic",ans:{az:"at3allam 3arabi",ar:"أتْعَلَّمْ عَرَبي"}},
+ {t:'say',q:"can you help me? (to a man)",ans:{az:"mumkin tsaa3idni?",ar:"مُمْكِنْ تْساعِدْني؟"}},
+ {t:'gap',q:"we had dinner at nine",s:{az:"___ el saa3a tis3a",ar:"___ السّاعَة تِسْعَة"},opts:[{az:"t3ashshaina",ar:"تْعَشَّيْنا"},{az:"3ashshaina",ar:"عَشَّيْنا"},{az:"3asha",ar:"عَشا"},{az:"nit3ashsha",ar:"نِتْعَشّى"}],a:0,why:"t3ashsha = have dinner (V). 3ashsha (II) would be “we gave someone dinner”."},
+ {t:'mcq',q:"d·r·s: “teacher” (m‑ + II, the doer) is…",opts:[{az:"mdarris",ar:"مْدَرِّسْ"},{az:"madrasa",ar:"مَدْرَسَة"},{az:"daaris",ar:"دارِسْ"},{az:"mdarras",ar:"مْدَرَّسْ"}],a:0},
+ {t:'en',q:{az:"el ma7all msakkar",ar:"المَحَلّ مْسَكَّرْ"},opts:["the shop is closed","the shop is closing","the shopkeeper closes","close the shop"],a:0},
+ {t:'match',q:"Match the verb to its meaning",pairs:[{az:"saa3ad",ar:"ساعَدْ",en:"he helped"},{az:"7aawal",ar:"حاوَلْ",en:"he tried"},{az:"talla3",ar:"طَلَّعْ",en:"he took out"},{az:"tghadda",ar:"تْغَدّى",en:"he had lunch"},{az:"tsaabag",ar:"تْسابَقْ",en:"he raced (someone)"}]},
+ {t:'fix',q:"“my mum put the kids to bed” — which is right?",opts:[{az:"ommi raggadat el yahhaal",ar:"أُمّي رَقَّدَتْ اليَهّالْ"},{az:"ommi ragdat el yahhaal",ar:"أُمّي رَقْدَتْ اليَهّالْ"},{az:"ommi traggadat el yahhaal",ar:"أُمّي تْرَقَّدَتْ اليَهّالْ"},{az:"ommi raagda el yahhaal",ar:"أُمّي راقْدَة اليَهّالْ"}],a:0,why:"ragdat = she slept (herself). raggadat (II) = she made them sleep."},
+ {t:'build',q:"the kids fought, then they had dinner",ans:{az:"el yahhaal t3aarkaw, ba3dain t3ashshaw",ar:"اليَهّالْ تْعارْكوا، بَعْدَيْنْ تْعَشّوا"},extra:[{az:"3ashshaw",ar:"عَشّوا"}]}]},
+
+{id:"roots3",t:"Verb families II: VII · VIII · X",sub:"it happened by itself, for yourself, seeking",drill:{gen:'root',pats:['VII','VIII','ifti3aal','X','mista']},
+words:[
+ {en:"VII infi3al — it got done (by itself)",ar:"اِنْفِعَلْ",az:"infi3al"},{en:"VIII ifta3al — for yourself",ar:"اِفْتَعَلْ",az:"ifta3al"},
+ {en:"X istaf3al — seek / take / consider",ar:"اِسْتَفْعَلْ",az:"istaf3al"},
+ {en:"it broke · it went off · it got cut",ar:"اِنْكِسَرْ · اِنْطَفى · اِنْقِطَعْ",az:"inkisar · intifa · ingita3"},
+ {en:"worked · bought · met · called",ar:"اِشْتَغَلْ · اِشْتَرى · اِجْتَمَعْ · اِتّصَلْ",az:"ishtaghal · ishtara · ijtama3 · ittasal"},
+ {en:"meeting · a call",ar:"اِجْتِماعْ · اِتِّصالْ",az:"ijtimaa3 · ittisaal"},
+ {en:"used · had fun · rested · benefited",ar:"اِسْتَعْمَلْ · اِسْتانَسْ · اِسْتَرْيَحْ · اِسْتَفادْ",az:"ista3mal · istaanas · istarya7 · istafaad"},
+ {en:"in a hurry · enjoying it",ar:"مِسْتَعْجِلْ · مِسْتانِسْ",az:"mista3jil · mistaanis"}],
+html:`<p class="lead">Three longer shapes. You'll meet them in every real conversation, so learn to <b>recognise the frame</b> even when the root is new.</p>
+<table class="matrix"><tr><td class="p">shape</td><td class="p">meaning shift</td><td class="p">everyday examples</td></tr>
+<tr><td class="azc"><b>in‑fi3al</b> (VII)</td><td class="p">it GOT done — no one to blame</td><td class="azc">kisar (break) → <b>inkisar</b> (it broke)<br><b>intifa</b> (it went off), <b>ingita3</b> (it got cut off)</td></tr>
+<tr><td class="azc"><b>i‑f‑t‑a3al</b> (VIII)<br>a t after the 1st letter</td><td class="p">do it FOR / AMONG yourselves</td><td class="azc"><b>ishtaghal</b> (work), <b>ishtara</b> (buy), <b>ijtama3</b> (meet), <b>ittasal</b> (call)</td></tr>
+<tr><td class="azc"><b>ista‑f3al</b> (X)</td><td class="p">SEEK it / TAKE it / FIND it so</td><td class="azc"><b>ista3mal</b> (use), <b>istaanas</b> (have fun), <b>istafaad</b> (benefit), <b>ista3jal</b> (rush)</td></tr></table>
+${G("الكوبْ اِنْكِسَرْ","el koob inkisar","the cup broke (it just happened!)")}
+${G("الكَهْرَبا اِنْطَفَتْ","el kahraba intifat","the power went off")}
+${G("اِسْتانَسْنا وايِدْ","istaanasna wayed","we had a lot of fun")}
+<div class="callout b"><b>Nouns from VIII:</b> i‑f‑ti‑aal — <b>ijtimaa3</b> (meeting), <b>ittisaal</b> (a call). <b>Doer of X:</b> mi‑sta‑f3il — <b>mista3jil</b> (in a hurry), <b>mistaanis</b> (enjoying it). A kid caught red-handed will always say <i>inkisar!</i> (“it broke”), never <i>kisart</i> (“I broke it”).</div>
+${G("آسِفْ، أنا مِسْتَعْجِلْ","aasif, ana mista3jil","sorry, I'm in a hurry")}`,
+ex:[
+ {t:'mcq',q:"A kid says the toy “broke” (by itself — not his fault):",opts:[{az:"inkisarat",ar:"اِنْكِسْرَتْ"},{az:"kisarha",ar:"كِسَرْها"},{az:"maksoora",ar:"مَكْسورَة"},{az:"kisart",ar:"كِسَرْتْ"}],a:0,why:"VII = it happened, no doer named. kisart = “I broke it”."},
+ {t:'en',q:{az:"el net ingita3",ar:"النِّتْ اِنْقِطَعْ"},opts:["the internet got cut off","he cut the internet","the internet is slow","the internet came back"],a:0},
+ {t:'mcq',q:"Which is the form VIII shape (t after the first root letter)?",opts:[{az:"ijtama3",ar:"اِجْتَمَعْ"},{az:"inkisar",ar:"اِنْكِسَرْ"},{az:"ista3mal",ar:"اِسْتَعْمَلْ"},{az:"saa3ad",ar:"ساعَدْ"}],a:0},
+ {t:'say',q:"we had a lot of fun",ans:{az:"istaanasna wayed",ar:"اِسْتانَسْنا وايِدْ"}},
+ {t:'say',q:"sorry, I'm in a hurry",ans:{az:"aasif, ana mista3jil",ar:"آسِفْ، أنا مِسْتَعْجِلْ"}},
+ {t:'gap',q:"the power went off",s:{az:"el kahraba ___",ar:"الكَهْرَبا ___"},opts:[{az:"intifat",ar:"اِنْطَفَتْ"},{az:"taffat",ar:"طَفَّتْ"},{az:"mitfiya",ar:"مِطْفْيَة"},{az:"tafat",ar:"طَفَتْ"}],a:0,why:"VII again: it went off by itself. taffat (II) = she switched it off."},
+ {t:'mcq',q:"3·m·l + ista‑ (X) → “he used” =",opts:[{az:"ista3mal",ar:"اِسْتَعْمَلْ"},{az:"i3tamal",ar:"اِعْتَمَلْ"},{az:"in3amal",ar:"اِنْعَمَلْ"},{az:"ma3mal",ar:"مَعْمَلْ"}],a:0},
+ {t:'en',q:{az:"3indi ijtimaa3 ba3ad saa3a",ar:"عِنْدي اِجْتِماعْ بَعَدْ ساعَة"},opts:["I have a meeting in an hour","I met him an hour ago","the meeting was an hour long","I'll call in an hour"],a:0},
+ {t:'match',q:"Match the word to its meaning",pairs:[{az:"inkisar",ar:"اِنْكِسَرْ",en:"it broke"},{az:"ishtara",ar:"اِشْتَرى",en:"he bought"},{az:"istafaad",ar:"اِسْتَفادْ",en:"he benefited"},{az:"ittisaal",ar:"اِتِّصالْ",en:"a call"},{az:"mistaanis",ar:"مِسْتانِسْ",en:"enjoying it"}]},
+ {t:'fix',q:"“did you have fun?” (to a man) — which is right?",opts:[{az:"istaanast?",ar:"اِسْتانَسْتْ؟"},{az:"anast?",ar:"أنَسْتْ؟"},{az:"tanast?",ar:"تْأنَسْتْ؟"},{az:"mistaanast?",ar:"مِسْتانَسْتْ؟"}],a:0,why:"The verb is form X: istaanas. mista‑ is only the state word (mistaanis = enjoying it)."},
+ {t:'build',q:"the cup broke, sorry",ans:{az:"el koob inkisar, aasif",ar:"الكوبْ اِنْكِسَرْ، آسِفْ"},extra:[{az:"kisart",ar:"كِسَرْتْ"}]}]},
+
+{id:"roots4",t:"Rare templates: feelings, colours, tools, plurals",sub:"fa3laan, af3al, mif3aal, mafaa3il",drill:{gen:'root',pats:['fa3laan','af3al','colour','mif3aal','mafaa3il']},
+words:[
+ {en:"fa3laan — a passing feeling",ar:"فَعْلانْ",az:"fa3laan"},{en:"hungry · thirsty · tired · upset · lazy",ar:"يوعانْ · عَطْشانْ · تَعْبانْ · زَعْلانْ · كَسْلانْ",az:"yoo3aan · 3atshaan · ta3baan · za3laan · kaslaan"},
+ {en:"af3al — more / most",ar:"أفْعَلْ",az:"af3al"},{en:"bigger · smaller · nearer · further",ar:"أكْبَرْ · أصْغَرْ · أقْرَبْ · أبْعَدْ",az:"akbar · asghar · agrab · ab3ad"},
+ {en:"red · green · blue (m · f)",ar:"أحْمَرْ · حَمْرا / أخْضَرْ · خَضْرا / أزْرَقْ · زَرْقا",az:"a7mar · 7amra / akhdhar · khadhra / azrag · zarga"},
+ {en:"black · white · yellow (m · f)",ar:"أسْوَدْ · سودا / أبْيَضْ · بيضا / أصْفَرْ · صَفْرا",az:"aswad · sooda / abyadh · baidha / asfar · safra"},
+ {en:"mif3aal — the tool: key · nail",ar:"مِفْتاحْ · مِسْمارْ",az:"muftaa7 · mismaar"},
+ {en:"mafaa3il — plural of places",ar:"مَكاتِبْ · مَدارِسْ · مَطاعِمْ",az:"makaatib · madaaris · mataa3im"}],
+html:`<p class="lead">Four smaller templates. Each one is a little machine: see the shape, know the job.</p>
+<h3>fa3laan — how you feel right now</h3>
+${G("يوعانْ · عَطْشانْ · زَعْلانْ","yoo3aan · 3atshaan · za3laan","hungry · thirsty · upset")}
+<div class="callout">Women add ‑a (<i>za3laana</i>), a group adds ‑een (<i>yoo3aaneen</i>). These are moods that pass — perfect for kids: <i>laish za3laan?</i> (why are you upset?)</div>
+<h3>af3al — one shape, two jobs</h3>
+<table class="matrix"><tr><td class="p">‑er / ‑est</td><td class="azc">kbeer → <b>akbar</b> · sgheer → <b>asghar</b> · gareeb → <b>agrab</b></td></tr>
+<tr><td class="p">colours (m)</td><td class="azc"><b>a7mar</b> · <b>akhdhar</b> · <b>azrag</b> · <b>aswad</b> · <b>abyadh</b> · <b>asfar</b></td></tr>
+<tr><td class="p">colours (f)</td><td class="azc">fa3la: <b>7amra</b> · <b>khadhra</b> · <b>zarga</b> · <b>sooda</b> · <b>baidha</b> · <b>safra</b></td></tr></table>
+${G("أخوي أكْبَرْ مِنّي","akhooy akbar minni","my brother is older than me")}
+${G("السَّيّارَة الحَمْرا حَقّي","el sayyaara el 7amra 7aggi","the red car is mine")}
+<div class="callout b">Comparatives never change for gender: <i>okhti akbar minni</i>. Colours do: <i>bait abyadh</i> but <i>sayyaara baidha</i>.</div>
+<h3>mif3aal — the tool</h3>
+${G("مِفْتاحْ · مِسْمارْ","muftaa7 · mismaar","key (f·t·7 open) · nail (s·m·r)")}
+<h3>mafaa3il — many places</h3>
+<div class="callout g">Every <b>maf3al(a)</b> place word makes its plural on <b>mafaa3il</b>: maktab → <b>makaatib</b>, madrasa → <b>madaaris</b>, mat3am → <b>mataa3im</b>, majlis → <b>majaalis</b>. One rule, dozens of plurals.</div>`,
+ex:[
+ {t:'mcq',q:"“thirsty” (fa3laan from 3·t·sh)",opts:[{az:"3atshaan",ar:"عَطْشانْ"},{az:"3aatish",ar:"عاطِشْ"},{az:"ma3toosh",ar:"مَعْطوشْ"},{az:"a3tash",ar:"أعْطَشْ"}],a:0},
+ {t:'mcq',q:"plural of mat3am (restaurant)",opts:[{az:"mataa3im",ar:"مَطاعِمْ"},{az:"mat3amaat",ar:"مَطْعَماتْ"},{az:"mutoo3",ar:"مُطوعْ"},{az:"mat3ameen",ar:"مَطْعَمينْ"}],a:0,why:"maf3al → mafaa3il, like maktab → makaatib."},
+ {t:'say',q:"my brother is older than me",ans:{az:"akhooy akbar minni",ar:"أخوي أكْبَرْ مِنّي"}},
+ {t:'gap',q:"a white car",s:{az:"sayyaara ___",ar:"سَيّارَة ___"},opts:[{az:"baidha",ar:"بيضا"},{az:"abyadh",ar:"أبْيَضْ"},{az:"abyadha",ar:"أبْيَضَة"},{az:"bayaadh",ar:"بَياضْ"}],a:0,why:"Colours take the fa3la shape for feminine nouns; abyadh is for masculine ones."},
+ {t:'en',q:{az:"laish za3laan?",ar:"لَيْشْ زَعْلانْ؟"},opts:["why are you upset?","why are you lazy?","why are you late?","why are you hungry?"],a:0},
+ {t:'mcq',q:"Which pair shares ONE template?",opts:[{az:"akbar (bigger) & a7mar (red)"},{az:"yoo3aan & muftaa7"},{az:"madaaris & mdarris"},{az:"kaslaan & kaatib"}],a:0},
+ {t:'say',q:"the red car is mine",ans:{az:"el sayyaara el 7amra 7aggi",ar:"السَّيّارَة الحَمْرا حَقّي"}},
+ {t:'fix',q:"“my sister is older than me” — which is right?",opts:[{az:"okhti akbar minni",ar:"أُخْتي أكْبَرْ مِنّي"},{az:"okhti kubra minni",ar:"أُخْتي كُبْرى مِنّي"},{az:"okhti akbara minni",ar:"أُخْتي أكْبَرَة مِنّي"},{az:"okhti kbeera minni",ar:"أُخْتي كِبيرَة مِنّي"}],a:0,why:"The ‑er form doesn't change for gender. <i>kubra</i> is Fus7a."},
+ {t:'match',q:"Match the word to its meaning",pairs:[{az:"zarga",ar:"زَرْقا",en:"blue (f)"},{az:"akhdhar",ar:"أخْضَرْ",en:"green (m)"},{az:"kaslaan",ar:"كَسْلانْ",en:"lazy"},{az:"mismaar",ar:"مِسْمارْ",en:"nail"},{az:"makaatib",ar:"مَكاتِبْ",en:"offices"}]},
+ {t:'build',q:"the kids are hungry and thirsty",ans:{az:"el yahhaal yoo3aaneen wo 3atshaaneen",ar:"اليَهّالْ يوعانينْ وْ عَطْشانينْ"},extra:[{az:"yoo3aan",ar:"يوعانْ"}]}]}
 ];
 /* ---- CEFR levels + ordering ---- */
-const LEVELS={A1:["sound","pron","greet","this","have","family","iform","aboutme","not","want","present","quest","numbers"],A2:["past","kaan","prog","future","imp","conn","prep","work","freq","weath","plural"],B1:["idafa","objsuf","cond","report","fillers","opin"],B2:["participles","wish","concess","cause","react","degree","worktalk","onmeet"]};
+const LEVELS={A1:["sound","pron","greet","this","have","family","iform","aboutme","not","want","present","quest","numbers"],A2:["past","kaan","prog","future","imp","suffix","kids","conn","prep","work","roots1","freq","weath","plural"],B1:["idafa","objsuf","cond","kids2","roots2","report","fillers","opin"],B2:["participles","roots3","roots4","wish","concess","cause","react","degree","worktalk","onmeet"]};
 const LESSON_ORDER=[].concat(LEVELS.A1,LEVELS.A2,LEVELS.B1,LEVELS.B2);
 const LEVEL_OF={};Object.keys(LEVELS).forEach(lv=>LEVELS[lv].forEach(id=>LEVEL_OF[id]=lv));
 LESSONS.forEach(L=>{L.level=LEVEL_OF[L.id]||"A1";});
@@ -2531,6 +2898,161 @@ const PREPS=[
  {ar:'الكِتابْ وَرا الكُرْسي',az:'el kitaab wara el kursi',en:'the book is behind the chair'},
  {ar:'دُبَيْ أكْبَرْ مِنْ الشّارْجَة',az:'Dubai akbar min el Sharja',en:'Dubai is bigger than Sharjah'},
 ];
+/* ===== ROOT ENGINE: every form below is an attested, everyday Emirati word =====
+   PATS = pattern metadata (lvl = lesson that teaches it); ROOTBANK = root → forms by pattern key */
+const PATS={
+ I:{tpl:"فَعَلْ / يِفْعِلْ",az:"fa3al / yif3il",name:"the basic verb",lvl:'iform'},
+ faa3il:{tpl:"فاعِلْ",az:"faa3il",name:"the DOER / ‑ing state",lvl:'roots1'},
+ maf3ool:{tpl:"مَفْعولْ",az:"maf3ool",name:"the DONE / ‑ed",lvl:'roots1'},
+ maf3al:{tpl:"مَفْعَلْ · مَفْعَلَة · مَفْعِلْ",az:"maf3al · maf3ala · maf3il",name:"the PLACE",lvl:'roots1'},
+ fa33aal:{tpl:"فَعّالْ",az:"fa33aal",name:"the PROFESSION",lvl:'roots1'},
+ fa33aala:{tpl:"فَعّالَة",az:"fa33aala",name:"the MACHINE",lvl:'roots1'},
+ fi3l:{tpl:"فِعِلْ · فَعَلْ · فَعالْ",az:"fi3l · fa3al · fa3aal",name:"the THING itself (noun)",lvl:'roots1'},
+ f3eel:{tpl:"فْعيلْ · فَعيلْ",az:"f3eel · fa3eel",name:"a QUALITY (adjective)",lvl:'roots1'},
+ II:{tpl:"فَعَّلْ / يْفَعِّلْ",az:"fa33al / yfa33il",name:"MAKE it happen (form II)",lvl:'roots2'},
+ mfa33il:{tpl:"مْفَعِّلْ · مْفَعَّلْ",az:"mfa33il · mfa33al",name:"m‑ words from forms II/III: the doer (‑i‑) or the done (‑a‑)",lvl:'roots2'},
+ V:{tpl:"تْفَعَّلْ / يِتْفَعَّلْ",az:"tfa33al / yitfa33al",name:"do it to YOURSELF (form V)",lvl:'roots2'},
+ III:{tpl:"فاعَلْ / يْفاعِلْ",az:"faa3al / yfaa3il",name:"do it WITH / AT someone (form III)",lvl:'roots2'},
+ VI:{tpl:"تْفاعَلْ / يِتْفاعَلْ",az:"tfaa3al / yitfaa3al",name:"do it to EACH OTHER (form VI)",lvl:'roots2'},
+ VII:{tpl:"اِنْفِعَلْ",az:"infi3al",name:"it GOT done by itself (form VII)",lvl:'roots3'},
+ VIII:{tpl:"اِفْتَعَلْ / يِفْتِعِلْ",az:"ifta3al / yifti3il",name:"do it FOR yourself (form VIII)",lvl:'roots3'},
+ X:{tpl:"اِسْتَفْعَلْ / يِسْتَفْعِلْ",az:"istaf3al / yistaf3il",name:"SEEK / TAKE it (form X)",lvl:'roots3'},
+ ifti3aal:{tpl:"اِفْتِعالْ",az:"ifti3aal",name:"the NOUN of a form VIII verb",lvl:'roots3'},
+ mista:{tpl:"مِسْتَفْعِلْ",az:"mistaf3il",name:"the doer / state of a form X verb",lvl:'roots3'},
+ fa3laan:{tpl:"فَعْلانْ",az:"fa3laan",name:"a passing FEELING",lvl:'roots4'},
+ af3al:{tpl:"أفْعَلْ",az:"af3al",name:"MORE / MOST (‑er, ‑est)",lvl:'roots4'},
+ colour:{tpl:"أفْعَلْ · فَعْلا",az:"af3al · fa3la",name:"a COLOUR (m · f)",lvl:'roots4'},
+ mif3aal:{tpl:"مِفْعالْ",az:"mif3aal",name:"the TOOL",lvl:'roots4'},
+ mafaa3il:{tpl:"مَفاعِلْ",az:"mafaa3il",name:"PLURAL of maf3al places",lvl:'roots4'},
+};
+const ROOTBANK=[
+ {r:"k t b",ar:"ك ت ب",en:"writing",f:{I:["كِتَبْ / يِكْتِبْ","kitab / yiktib","he wrote / writes"],faa3il:["كاتِبْ","kaatib","writer"],maf3ool:["مَكْتوبْ","maktoob","written"],maf3al:["مَكْتَبْ","maktab","office · desk"],fi3l:["كِتابْ","kitaab","book"],mafaa3il:["مَكاتِبْ","makaatib","offices"]}},
+ {r:"d r s",ar:"د ر س",en:"studying",f:{I:["دِرَسْ / يِدْرِسْ","diras / yidris","he studied / studies"],fi3l:["دَرِسْ","dars","lesson"],maf3al:["مَدْرَسَة","madrasa","school"],II:["دَرَّسْ / يْدَرِّسْ","darras / ydarris","he taught / teaches"],mfa33il:["مْدَرِّسْ","mdarris","teacher"],mafaa3il:["مَدارِسْ","madaaris","schools"]}},
+ {r:"l 3 b",ar:"ل ع ب",en:"playing",f:{I:["لِعَبْ / يِلْعَبْ","li3ab / yil3ab","he played / plays"],faa3il:["لاعِبْ","laa3ib","player"],maf3al:["مَلْعَبْ","mal3ab","pitch · stadium"],fi3l:["لَعْبَة","la3ba","toy · game"],mafaa3il:["مَلاعِبْ","malaa3ib","pitches"]}},
+ {r:"3 r f",ar:"ع ر ف",en:"knowing",f:{I:["عِرَفْ / يِعْرَفْ","3iraf / yi3ref","he knew / knows"],faa3il:["عارِفْ","3aarif","knowing · aware"],maf3ool:["مَعْروفْ","ma3roof","well-known · a favour"],II:["عَرَّفْ / يْعَرِّفْ","3arraf / y3arrif","he introduced / introduces"],V:["تْعَرَّفْ / يِتْعَرَّفْ","t3arraf / yit3arraf","he got to know / gets to know"]}},
+ {r:"s k n",ar:"س ك ن",en:"living",f:{faa3il:["ساكِنْ","saakin","living (in) · resident"],fi3l:["سَكَنْ","sakan","housing · accommodation"]}},
+ {r:"sh gh l",ar:"ش غ ل",en:"work",f:{fi3l:["شِغِلْ","shighl","work · job"],maf3ool:["مَشْغولْ","mashghool","busy"],VIII:["اِشْتَغَلْ / يِشْتِغِلْ","ishtaghal / yishteghel","he worked / works"]}},
+ {r:"f t 7",ar:"ف ت ح",en:"opening",f:{I:["فِتَحْ / يِفْتَحْ","fita7 / yifta7","he opened / opens"],maf3ool:["مَفْتوحْ","maftoo7","open"],mif3aal:["مِفْتاحْ","muftaa7","key"],VII:["اِنْفِتَحْ","infita7","it opened (by itself)"]}},
+ {r:"t b kh",ar:"ط ب خ",en:"cooking",f:{I:["طَبَخْ / يِطْبَخْ","tabakh / yitbakh","he cooked / cooks"],maf3al:["مَطْبَخْ","matbakh","kitchen"],fa33aal:["طَبّاخْ","tabbaakh","cook · chef"],maf3ool:["مَطْبوخْ","matbookh","cooked"]}},
+ {r:"kh b z",ar:"خ ب ز",en:"baking",f:{fi3l:["خُبِزْ","khubz","bread"],fa33aal:["خَبّازْ","khabbaaz","baker"],maf3al:["مَخْبَزْ","makhbaz","bakery"]}},
+ {r:"gh s l",ar:"غ س ل",en:"washing",f:{II:["غَسَّلْ / يْغَسِّلْ","ghassal / yghassil","he washed / washes"],fa33aala:["غَسّالَة","ghassaala","washing machine"],maf3al:["مَغْسَلَة","maghsala","laundry shop"]}},
+ {r:"th l j",ar:"ث ل ج",en:"ice",f:{fi3l:["ثَلِجْ","thalj","ice"],fa33aala:["ثَلّاجَة","thallaaja","fridge"]}},
+ {r:"s y r",ar:"س ي ر",en:"going",f:{I:["سارْ / يْسيرْ","saar / yseer","he went / goes"],fa33aala:["سَيّارَة","sayyaara","car (the “goer”)"]}},
+ {r:"n dh r",ar:"ن ظ ر",en:"looking",f:{fa33aala:["نَظّارَة","nadhdhaara","glasses"],VIII:["اِنْتَظَرْ / يِنْتِظِرْ","intadhar / yintidhir","he waited / waits"]}},
+ {r:"s m 3",ar:"س م ع",en:"hearing",f:{I:["سِمَعْ / يِسْمَعْ","sima3 / yisma3","he heard / hears"],fa33aala:["سَمّاعَة","sammaa3a","earphones · speaker"]}},
+ {r:"t 3 m",ar:"ط ع م",en:"food · taste",f:{fi3l:["طَعِمْ","ta3m","taste"],maf3al:["مَطْعَمْ","mat3am","restaurant"],mafaa3il:["مَطاعِمْ","mataa3im","restaurants"]}},
+ {r:"j l s",ar:"ج ل س",en:"sitting",f:{maf3al:["مَجْلِسْ","majlis","majlis (sitting room)"],mafaa3il:["مَجالِسْ","majaalis","majlises"]}},
+ {r:"3 l m",ar:"ع ل م",en:"knowledge",f:{II:["عَلَّمْ / يْعَلِّمْ","3allam / y3allim","he taught / teaches"],V:["تْعَلَّمْ / يِتْعَلَّمْ","t3allam / yit3allam","he learned / learns"],mfa33il:["مْعَلِّمْ","m3allim","teacher"]}},
+ {r:"k l m",ar:"ك ل م",en:"speech",f:{II:["كَلَّمْ / يْكَلِّمْ","kallam / ykallim","he talked to / talks to"],V:["تْكَلَّمْ / يِتْكَلَّمْ","tkallam / yitkallam","he spoke / speaks"],fi3l:["كَلامْ","kalaam","talk · words"]}},
+ {r:"kh l s",ar:"خ ل ص",en:"finishing",f:{II:["خَلَّصْ / يْخَلِّصْ","khallas / ykhalles","he finished / finishes"],fi3l:["خَلاصْ","khalaas","that's it · enough"]}},
+ {r:"n z l",ar:"ن ز ل",en:"going down",f:{I:["نِزَلْ / يِنْزِلْ","nizal / yinzil","he went down / goes down"],II:["نَزَّلْ / يْنَزِّلْ","nazzal / ynazzil","he brought down · downloaded"]}},
+ {r:"t l 3",ar:"ط ل ع",en:"going out",f:{I:["طِلَعْ / يِطْلَعْ","tila3 / yitla3","he went out / goes out"],II:["طَلَّعْ / يْطَلِّعْ","talla3 / ytalli3","he took out / takes out"]}},
+ {r:"r g d",ar:"ر ق د",en:"sleeping",f:{I:["رَقَدْ / يَرْقُدْ","ragad / yargud","he slept / sleeps"],faa3il:["راقِدْ","raagid","asleep"],II:["رَقَّدْ / يْرَقِّدْ","raggad / yraggid","he put to bed / puts to bed"]}},
+ {r:"3 sh y",ar:"ع ش ي",en:"dinner",f:{fi3l:["عَشا","3asha","dinner"],V:["تْعَشّى / يِتْعَشّى","t3ashsha / yit3ashsha","he had dinner / has dinner"]}},
+ {r:"gh d y",ar:"غ د ي",en:"lunch",f:{fi3l:["غَدا","ghada","lunch"],V:["تْغَدّى / يِتْغَدّى","tghadda / yitghadda","he had lunch / has lunch"]}},
+ {r:"s 3 d",ar:"س ع د",en:"helping",f:{III:["ساعَدْ / يْساعِدْ","saa3ad / ysaa3id","he helped / helps"],mfa33il:["مْساعِدْ","msaa3id","assistant"]}},
+ {r:"s f r",ar:"س ف ر",en:"travel",f:{III:["سافَرْ / يْسافِرْ","saafar / ysaafir","he travelled / travels"],fi3l:["سَفَرْ","safar","travel · a trip"],mfa33il:["مْسافِرْ","msaafir","travelling · traveller"]}},
+ {r:"7 w l",ar:"ح و ل",en:"trying",f:{III:["حاوَلْ / يْحاوِلْ","7aawal / y7aawil","he tried / tries"]}},
+ {r:"3 r k",ar:"ع ر ك",en:"fighting",f:{VI:["تْعارَكْ / يِتْعارَكْ","t3aarak / yit3aarak","they fought / fight (each other)"]}},
+ {r:"s b g",ar:"س ب ق",en:"racing",f:{VI:["تْسابَقْ / يِتْسابَقْ","tsaabag / yitsaabag","they raced / race (each other)"]}},
+ {r:"3 w n",ar:"ع و ن",en:"help · teamwork",f:{VI:["تْعاوَنْ / يِتْعاوَنْ","t3aawan / yit3aawan","they cooperated / cooperate"]}},
+ {r:"k s r",ar:"ك س ر",en:"breaking",f:{I:["كِسَرْ / يِكْسِرْ","kisar / yiksir","he broke / breaks"],maf3ool:["مَكْسورْ","maksoor","broken"],VII:["اِنْكِسَرْ","inkisar","it broke (by itself) · it got broken"]}},
+ {r:"g t 3",ar:"ق ط ع",en:"cutting",f:{VII:["اِنْقِطَعْ","ingita3","it got cut off (signal, power)"]}},
+ {r:"t f y",ar:"ط ف ي",en:"switching off",f:{II:["طَفّى / يْطَفّي","taffa / ytaffi","he switched off / switches off"],VII:["اِنْطَفى","intifa","it went off (by itself)"]}},
+ {r:"sh r y",ar:"ش ر ي",en:"buying",f:{VIII:["اِشْتَرى / يِشْتِري","ishtara / yishtri","he bought / buys"]}},
+ {r:"j m 3",ar:"ج م ع",en:"gathering",f:{VIII:["اِجْتَمَعْ / يِجْتِمِعْ","ijtama3 / yijtimi3","he met / meets (as a group)"],ifti3aal:["اِجْتِماعْ","ijtimaa3","meeting"]}},
+ {r:"w s l",ar:"و ص ل",en:"connecting",f:{I:["وِصَلْ / يوصَلْ","wisal / yoosal","he arrived / arrives"],VIII:["اِتّصَلْ / يِتِّصِلْ","ittasal / yittesel","he called / calls"],ifti3aal:["اِتِّصالْ","ittisaal","a call"]}},
+ {r:"3 m l",ar:"ع م ل",en:"doing · making",f:{X:["اِسْتَعْمَلْ / يِسْتَعْمِلْ","ista3mal / yista3mil","he used / uses"],maf3al:["مَعْمَلْ","ma3mal","factory · lab"]}},
+ {r:"3 j l",ar:"ع ج ل",en:"hurry",f:{II:["عَجَّلْ / يْعَجِّلْ","3ajjal / y3ajjil","he hurried up / hurries up"],X:["اِسْتَعْجَلْ / يِسْتَعْجِلْ","ista3jal / yista3jil","he rushed / rushes"],mista:["مِسْتَعْجِلْ","mista3jil","in a hurry"]}},
+ {r:"a n s",ar:"أ ن س",en:"fun · company",f:{X:["اِسْتانَسْ / يِسْتانِسْ","istaanas / yistaanis","he had fun / has fun"],mista:["مِسْتانِسْ","mistaanis","enjoying it · happy"]}},
+ {r:"r y 7",ar:"ر ي ح",en:"rest",f:{X:["اِسْتَرْيَحْ","istarya7","he rested · took a break"]}},
+ {r:"f y d",ar:"ف ي د",en:"benefit",f:{X:["اِسْتَفادْ / يِسْتَفيدْ","istafaad / yistafeed","he benefited / benefits"]}},
+ {r:"y w 3",ar:"ي و ع",en:"hunger",f:{fa3laan:["يوعانْ","yoo3aan","hungry"]}},
+ {r:"3 t sh",ar:"ع ط ش",en:"thirst",f:{fa3laan:["عَطْشانْ","3atshaan","thirsty"]}},
+ {r:"t 3 b",ar:"ت ع ب",en:"tiredness",f:{fa3laan:["تَعْبانْ","ta3baan","tired · unwell"]}},
+ {r:"z 3 l",ar:"ز ع ل",en:"upset",f:{fa3laan:["زَعْلانْ","za3laan","upset · sulking"],II:["زَعَّلْ / يْزَعِّلْ","za33al / yza33il","he upset (someone) / upsets"]}},
+ {r:"k s l",ar:"ك س ل",en:"laziness",f:{fa3laan:["كَسْلانْ","kaslaan","lazy"]}},
+ {r:"k b r",ar:"ك ب ر",en:"bigness",f:{f3eel:["كِبيرْ","kbeer","big · old"],af3al:["أكْبَرْ","akbar","bigger · biggest"],I:["كِبَرْ / يِكْبَرْ","kibar / yikbar","he grew up / grows up"]}},
+ {r:"s gh r",ar:"ص غ ر",en:"smallness",f:{f3eel:["صْغيرْ","sgheer","small · young"],af3al:["أصْغَرْ","asghar","smaller · youngest"]}},
+ {r:"g r b",ar:"ق ر ب",en:"nearness",f:{f3eel:["قَريبْ","gareeb","near"],af3al:["أقْرَبْ","agrab","nearer · nearest"]}},
+ {r:"b 3 d",ar:"ب ع د",en:"distance",f:{f3eel:["بَعيدْ","ba3eed","far"],af3al:["أبْعَدْ","ab3ad","further · furthest"]}},
+ {r:"g d m",ar:"ق د م",en:"oldness",f:{f3eel:["قَديمْ","gadeem","old (things)"],af3al:["أقْدَمْ","agdam","older · oldest (things)"]}},
+ {r:"7 m r",ar:"ح م ر",en:"red",f:{colour:["أحْمَرْ · حَمْرا","a7mar · 7amra","red (m · f)"]}},
+ {r:"kh dh r",ar:"خ ض ر",en:"green",f:{colour:["أخْضَرْ · خَضْرا","akhdhar · khadhra","green (m · f)"]}},
+ {r:"z r g",ar:"ز ر ق",en:"blue",f:{colour:["أزْرَقْ · زَرْقا","azrag · zarga","blue (m · f)"]}},
+ {r:"s w d",ar:"س و د",en:"black",f:{colour:["أسْوَدْ · سودا","aswad · sooda","black (m · f)"]}},
+ {r:"b y dh",ar:"ب ي ض",en:"white",f:{colour:["أبْيَضْ · بيضا","abyadh · baidha","white (m · f)"]}},
+ {r:"s f r (ص)",ar:"ص ف ر",en:"yellow",f:{colour:["أصْفَرْ · صَفْرا","asfar · safra","yellow (m · f)"]}},
+ {r:"s m r",ar:"س م ر",en:"nailing",f:{mif3aal:["مِسْمارْ","mismaar","nail"]}},
+ {r:"m n 3",ar:"م ن ع",en:"forbidding",f:{maf3ool:["مَمْنوعْ","mamnoo3","forbidden · not allowed"]}},
+ {r:"s m 7",ar:"س م ح",en:"permission",f:{maf3ool:["مَسْموحْ","masmoo7","allowed"]}},
+ {r:"s k r",ar:"س ك ر",en:"closing",f:{II:["سَكَّرْ / يْسَكِّرْ","sakkar / ysakkir","he closed / closes"],mfa33il:["مْسَكَّرْ","msakkar","closed (shop, door)"]}},
+ {r:"r t b",ar:"ر ت ب",en:"order · tidiness",f:{II:["رَتَّبْ / يْرَتِّبْ","rattab / yrattib","he tidied / tidies"],mfa33il:["مْرَتَّبْ","mrattab","tidy · neat"]}},
+];
+/* teaching order of patterns, used by the root drill to stay inside what a lesson has taught */
+const PAT_ORDER=['faa3il','maf3ool','maf3al','fa33aal','fa33aala','fi3l','f3eel','II','mfa33il','V','III','VI','VII','VIII','ifti3aal','X','mista','fa3laan','af3al','colour','mif3aal','mafaa3il'];
+GENR.root=function(spec){const pats=(spec&&spec.pats)||PAT_ORDER;const cand=[];
+ ROOTBANK.forEach(R=>pats.forEach(p=>{if(R.f[p])cand.push([R,p]);}));const [R,p]=pick(cand);const F=R.f[p],P=PATS[p];
+ return {ar:F[0],az:F[1],en:`${R.r.replace(/ /g,'·')} (“${R.en}”) in ${P.az} — ${P.name} → ${F[2]}`,tag:'root · '+P.az};};
+
+/* ---- all-8-persons ending generator (suffix lesson) ---- */
+const P8=[
+ {en:'I',ref:'me',my:'my',mine:'mine',n:['i','ي'],v:['ni','ني'],w:['y','يْ'],h:['7aggi','حَقّي'],l:['li','لي']},
+ {en:'you (m)',ref:'you (m)',my:'your (m)',mine:'yours (m)',n:['ak','َكْ'],v:['ak','َكْ'],w:['k','كْ'],h:['7aggak','حَقَّكْ'],l:['lak','لَكْ']},
+ {en:'you (f)',ref:'you (f)',my:'your (f)',mine:'yours (f)',n:['ich','ِچْ'],v:['ich','ِچْ'],w:['ch','چْ'],h:['7aggich','حَقِّچْ'],l:['lich','لِچْ']},
+ {en:'he',ref:'him',my:'his',mine:'his',n:['ah','َه'],v:['ah','َه'],w:['h','هْ'],h:['7aggah','حَقَّه'],l:['lah','لَه']},
+ {en:'she',ref:'her',my:'her',mine:'hers',n:['ha','ْها'],v:['ha','ْها'],w:['ha','ها'],h:['7agha','حَقْها'],l:['laha','لَها']},
+ {en:'we',ref:'us',my:'our',mine:'ours',n:['na','ْنا'],v:['na','ْنا'],w:['na','نا'],h:['7agna','حَقْنا'],l:['lana','لَنا']},
+ {en:'you (pl)',ref:'you all',my:'your (pl)',mine:'yours (pl)',n:['kum','ْكُمْ'],v:['kum','ْكُمْ'],w:['kum','كُمْ'],h:['7agkum','حَقْكُمْ'],l:['lakum','لَكُمْ']},
+ {en:'they',ref:'them',my:'their',mine:'theirs',n:['hum','ْهُمْ'],v:['hum','ْهُمْ'],w:['hum','هُمْ'],h:['7aghum','حَقْهُمْ'],l:['lahum','لَهُمْ']},
+];
+const SUFN=[{az:'bait',ar:'بِيْت',en:'house'},{az:'kitaab',ar:'كِتاب',en:'book'},{az:'muftaa7',ar:'مِفْتاح',en:'key'},{az:'floos',ar:'فْلوس',en:'money'},{az:'telefoon',ar:'تِلِفون',en:'phone'}];
+const SUFH=[{az:'wagt',ar:'وَقِتْ',en:'time'},{az:'sayyaara',ar:'سَيّارَة',en:'a car'},{az:'floos',ar:'فْلوسْ',en:'money'},{az:'shighl',ar:'شِغِلْ',en:'work'}];
+const SUF_IND=['عِنْدي','عِنْدَكْ','عِنْدِچْ','عِنْدَه','عِنْدْها','عِنْدْنا','عِنْدْكُمْ','عِنْدْهُمْ'];
+const SUF_SEE=['يْشوفْني','يْشوفَكْ','يْشوفِچْ','يْشوفَه','يْشوفْها','يْشوفْنا','يْشوفْكُمْ','يْشوفْهُمْ'];
+GENR.suffix=function(){const k=ri(8),P=P8[k],r=ri(6);
+ if(r===0){const N=pick(SUFN);return {ar:N.ar+P.n[1],az:N.az+P.n[0],en:`${P.my} ${N.en}`,tag:'ending · noun'};}
+ if(r===1){const N=pick(SUFH);const third=k===3||k===4;return {ar:`${SUF_IND[k]} ${N.ar}`,az:`3ind${P.n[0]} ${N.az}`,en:`${cap(P.en)} ${third?'has':'have'} ${N.en}`,tag:'ending · 3ind'};}
+ if(r===2){return {ar:`هُوْ وِيا${P.w[1]}`,az:`hu wiyaa${P.w[0]}`,en:`he's with ${P.ref}`,tag:'ending · wiya'};}
+ if(r===3){return {ar:`هٰذا ${P.h[1]}`,az:`haadha ${P.h[0]}`,en:`this is ${P.mine}`,tag:'ending · 7ag'};}
+ if(r===4){return {ar:`هٰذا ${P.l[1]}`,az:`haadha ${P.l[0]}`,en:`this is for ${P.ref}`,tag:'ending · li'};}
+ return {ar:SUF_SEE[k],az:`yshoof${P.v[0]}`,en:`he sees ${P.ref}`,tag:'ending · verb'};};
+
+/* ---- talking-with-kids generator: builds orders, bans, "let's", offers and feelings from taught verbs ---- */
+const KTO=[{k:0,pi:1,lab:'to a boy',pr:'enta'},{k:1,pi:2,lab:'to a girl',pr:'enti'},{k:2,pi:6,lab:'to the kids',pr:'entoo'}];
+const KPOS={eed:{0:['eedak','إيدَكْ'],1:['eedich','إيدِچْ'],2:['eedkum','إيدْكُمْ'],we:['eedna','إيدْنا'],en:['your hands','our hands']},
+ na3aal:{0:['na3aalak','نَعالَكْ'],1:['na3aalich','نَعالِچْ'],2:['na3aalkum','نَعالْكُمْ'],we:['na3aalna','نَعالْنا'],en:['your sandals','our sandals']}};
+const KV=[
+ {id:'come',o:[['hini','هِني','here'],['wiyaay','وِيايْ','with me']],noLets:1},
+ {id:'sit',o:[['hini','هِني','here'],['3ala el kursi','عَلى الكُرْسي','on the chair']]},
+ {id:'eat',o:[['el 3aish','العَيْشْ','the rice'],['tuffaa7a','تُفّاحَة','an apple']]},
+ {id:'drink',o:[['el 7aleeb','الحَليبْ','the milk'],['maay','مايْ','water']]},
+ {id:'sleep',o:[['el7een','الحِيْنْ','now'],['badri','بَدْري','early']]},
+ {id:'play',o:[['barra','بَرّا','outside'],['hini','هِني','here']]},
+ {id:'bring',o:[['el taaba','الطّابَة','the ball'],['el kitaab','الكِتابْ','the book']],noLets:1},
+ {id:'take',o:[['el shanta','الشَّنْطَة','the bag']],noLets:1},
+ {id:'go',o:[['el bait','البِيْتْ','home']]},
+ {id:'open',o:[['el baab','البابْ','the door']],noLets:1},
+ {id:'wash',pos:'eed'},{id:'wear',pos:'na3aal'}];
+const KADJ=[{m:['يوعانْ','yoo3aan'],f:['يوعانَة','yoo3aana'],p:['يوعانينْ','yoo3aaneen'],en:'hungry'},{m:['عَطْشانْ','3atshaan'],f:['عَطْشانَة','3atshaana'],p:['عَطْشانينْ','3atshaaneen'],en:'thirsty'},
+ {m:['تَعْبانْ','ta3baan'],f:['تَعْبانَة','ta3baana'],p:['تَعْبانينْ','ta3baaneen'],en:'tired'},{m:['زَعْلانْ','za3laan'],f:['زَعْلانَة','za3laana'],p:['زَعْلانينْ','za3laaneen'],en:'upset'}];
+const KFIX=[['ييبَه هِني','yeebah hini','bring it here'],['وَدّيه هِناكْ','waddeeh hinaak','take it there'],['حُطَّه هِني','7ottah hini','put it here'],['خِذَه','khidhah','take it (here you go)'],
+ ['عَطْني إيّاهْ','3atni iyyaah','give it to me'],['بَسْ! خَلاصْ!','bas! khalaas!','stop it! enough!'],['اوْقَفْ!','ogaf!','stop! (stand still)'],['يَلّا، بْسُرْعَة!','yalla, bsur3a!','come on, faster!'],
+ ['شْوَيْ شْوَيْ','shway shway','slowly, slowly'],['دِيرْ بالَكْ!','diir baalak!','careful! (to a boy)'],['لا تِلْمِسْ!','la tilmis!',"don't touch! (to a boy)"],['هٰذا حَقّي','haadha 7aggi','this is mine'],
+ ['عِنْدي هٰذا','3indi haadha','I have this'],['شُو تْبا؟','shoo taba?','what do you want? (to a boy)'],['شُو تْبينْ؟','shoo tabeen?','what do you want? (to a girl)'],['شاطِرْ! كَفو!','shaatir! kafu!','well done! great job! (to a boy)'],
+ ['لا تْصيحْ','la tseeh',"don't cry (to a boy)"],['قومْ!','goom!','get up! (to a boy)'],['وِيْنْ الطّابَة؟','wain el taaba?',"where's the ball?"]];
+GENR.kids=function(){const r=ri(10);
+ if(r>=8){const f=pick(KFIX);return {ar:f[0],az:f[1],en:f[2],tag:'kids · phrase'};}
+ if(r===7){const T=pick(KTO),A=pick(KADJ),a=T.k===0?A.m:T.k===1?A.f:A.p;const pa=['إنْتَ','إنْتِ','إنْتُوا'][T.k];
+  return {ar:`${pa} ${a[0]}؟`,az:`${T.pr} ${a[1]}?`,en:`are you ${A.en}? (${T.lab})`,tag:'kids · feelings'};}
+ const K=pick(KV),V=VERBS.find(v=>v.id===K.id);if(!V)return GENR.kids();const T=pick(KTO);
+ const obj=w=>{if(K.pos){const P=KPOS[K.pos],o=P[w];return {az:o[0],ar:o[1],en:P.en[w==='we'?1:0]};}const o=pick(K.o);return {az:o[0],ar:o[1],en:o[2]};};
+ if(r<=2){const o=obj(T.k);return {ar:`${V.ar.im[T.k]} ${o.ar}`,az:`${V.az.im[T.k]} ${o.az}`,en:`${cap(V.en[0])} ${o.en}! (${T.lab})`,tag:'kids · orders'};}
+ if(r<=4){const o=obj(T.k);return {ar:`لا ${V.ar.pr[T.pi]} ${o.ar}`,az:`la ${V.az.pr[T.pi]} ${o.az}`,en:`Don't ${V.en[0]} ${o.en}! (${T.lab})`,tag:"kids · don't"};}
+ if(r===5&&!K.noLets){const o=obj('we');return {ar:`يَلّا ${V.ar.pr[5]} ${o.ar}!`,az:`yalla ${V.az.pr[5]} ${o.az}!`,en:`Let's ${V.en[0]} ${o.en}!`,tag:"kids · let's"};}
+ const W=VERBS.find(v=>v.id==='want'),o=obj(T.k);
+ return {ar:`${W.ar.pr[T.pi]} ${V.ar.pr[T.pi]} ${o.ar}؟`,az:`${W.az.pr[T.pi]} ${V.az.pr[T.pi]} ${o.az}?`,en:`Do you want to ${V.en[0]} ${o.en}? (${T.lab})`,tag:'kids · offers'};};
+
 function phraseItem(theme){const arr=(PHR[theme]||PHR2[theme]||[]);const p=pick(arr)||{ar:'؟',az:'?',en:'?'};return {ar:p.ar,az:p.az,en:p.en,tag:'phrase'};}
 
 /* ---- verb sentence builder (Petrov) ---- */
@@ -2580,7 +3102,7 @@ function genItem(spec){
  if(spec.gen==='conn')return Object.assign({tag:'connectors'},pick(CONN));
  if(spec.gen==='prep')return Object.assign({tag:'prepositions'},pick(PREPS));
  if(spec.gen==='list')return Object.assign({tag:spec.tag||'grammar'},pick(spec.items));
- if(GENR[spec.gen])return GENR[spec.gen]();
+ if(GENR[spec.gen])return GENR[spec.gen](spec);
  return {ar:'؟',az:'?',en:'?',tag:''};
 }
 /* ---- cumulative "review" generator: genuinely COMBINES structures taught so far ---- */
@@ -2689,9 +3211,11 @@ function renderLessons(){const v=document.getElementById('v-lessons');setHdr(fal
  ['A1','A2','B1','B2'].forEach(lv=>{const ls=LESSONS.filter(l=>l.level===lv);if(!ls.length)return;
   const d=ls.filter(l=>lp(l.id).done).length;
   h+=`<div class="levelhd"><b>${LEVEL_NAMES[lv]}</b><span class="pill-count">${d}/${ls.length}</span></div>`;
+  const nt=TEXTS.filter(t=>t.level===lv).length;
   ls.forEach(l=>{gi++;const p=lp(l.id),cls=p.done?'done':(p.seen?'started':''),badge=p.done?'✓':gi;
    const meta=p.a?`${p.c}/${p.a} correct${p.miss?` · ${p.miss} miss`:''}`:`${l.ex.length} checks${l.drill?' · ∞ drill':''}`;
    h+=`<div class="lesson ${cls}" onclick="openLesson('${l.id}')"><div class="badge">${badge}</div><div class="lmeta"><b>${esc(l.t)}</b><small>${esc(l.sub)} · ${meta}</small></div><div class="arrow">›</div></div>`;});
+ if(nt)h+=`<div class="lesson" onclick="openTexts('${lv}')"><div class="badge">📖</div><div class="lmeta"><b>${lv} texts</b><small>${nt} longer texts · read, EN → AR, AR → EN</small></div><div class="arrow">›</div></div>`;
  });
  v.innerHTML=h;
 }
@@ -2735,10 +3259,10 @@ function btoks(e){const A=e.ans.ar.split(' '),Z=azSplit(e.ans.az);const t=A.map(
 function exHTML(e,i){
  const kind=`<div class="exkind">${EXKIND[e.t]||''}</div>`;
  if(e.t==='say')return kind+`<div class="en" style="font-weight:600">${i+1}. Say in Emirati: “${esc(e.q)}”</div><div id="sa${i}"><span class="reveal" onclick="revealSay(${i})">tap to reveal answer ▾</span></div>`;
- if(e.t==='build'){e._t=btoks(e);e._ord=shuffleArr(e._t.map((_,k)=>k));e._pick=[];
+ if(e.t==='build'){e._t=btoks(e);e._ord=shuffleArr(e._t.map((_,k)=>k));e._pick=[];e._lock=false;e._tries=0;
   return kind+`<div class="en" style="font-weight:600">${i+1}. Put the words in order: “${esc(e.q)}”${e.extra?' <span class="note">(one tile is extra)</span>':''}</div>
-   <div class="tilezone" id="bz${i}"></div><div class="tilepool" id="bp${i}">${e._ord.map(k=>`<button class="tile" id="bt${i}_${k}" onclick="bTap(${i},${k})"><span class="ar">${e._t[k].ar}</span><span class="az">${esc(e._t[k].az)}</span></button>`).join('')}</div>
-   <div class="btnrow"><button class="btn sm" onclick="bCheck(${i})">Check</button><button class="btn sm ghost" onclick="bReset(${i})">Clear</button></div><div class="feedback" id="fb${i}"></div>`;}
+   <div class="tilezone" id="bz${i}"></div><div class="tilepool" id="bp${i}">${e._ord.map(k=>`<button class="wtile" id="bt${i}_${k}" onclick="bTap(${i},${k})"><span class="ar">${e._t[k].ar}</span><span class="az">${esc(e._t[k].az)}</span></button>`).join('')}</div>
+   <div class="btnrow" id="bb${i}"><button class="btn sm" onclick="bCheck(${i})">Check</button><button class="btn sm ghost" onclick="bReset(${i})">Clear</button></div><div class="feedback" id="fb${i}"></div>`;}
  if(e.t==='match'){const P=e.pairs;e._l=shuffleArr(P.map((_,k)=>k));e._r=shuffleArr(P.map((_,k)=>k));e._sel=null;e._got=0;e._miss=0;
   let g='';for(let r=0;r<P.length;r++){g+=`<button class="opt" id="ml${i}_${e._l[r]}" onclick="mTap(${i},'l',${e._l[r]})">${arz(P[e._l[r]])}</button><button class="opt" id="mr${i}_${e._r[r]}" onclick="mTap(${i},'r',${e._r[r]})">${esc(P[e._r[r]].en)}</button>`;}
   return kind+`<div class="en" style="font-weight:600;margin-bottom:6px">${i+1}. ${esc(e.q||'Match each Emirati item to its meaning')}</div><div class="mgrid">${g}</div><div class="feedback" id="fb${i}"></div>`;}
@@ -2756,15 +3280,20 @@ function answerEx(i,j){const e=curEx()[i];if(lessonSession.answered.has(i))retur
  document.querySelectorAll(`#ex${i} .opt`).forEach((b,k)=>{b.disabled=true;if(k===corr)b.classList.add('correct');if(k===j&&!ok)b.classList.add('wrong');});
  document.getElementById('fb'+i).innerHTML=(ok?`<span class="ok">✓ Correct</span>`:`<span class="no">✗ Not quite — the highlighted one is right</span>`)+(e.why?`<div class="note" style="font-weight:400;margin-top:4px">${e.why}</div>`:'');
  exDone(i,ok);}
-function bDraw(i){const e=curEx()[i];document.getElementById('bz'+i).innerHTML=e._pick.map((k,p)=>`<button class="tile" onclick="bUntap(${i},${p})"><span class="ar">${e._t[k].ar}</span><span class="az">${esc(e._t[k].az)}</span></button>`).join('');
+function bDraw(i){const e=curEx()[i];document.getElementById('bz'+i).innerHTML=e._pick.map((k,p)=>`<button class="wtile" onclick="bUntap(${i},${p})"><span class="ar">${e._t[k].ar}</span><span class="az">${esc(e._t[k].az)}</span></button>`).join('');
  e._t.forEach((_,k)=>{const b=document.getElementById(`bt${i}_${k}`);if(b)b.classList.toggle('used',e._pick.includes(k));});}
-function bTap(i,k){const e=curEx()[i];if(lessonSession.answered.has(i)||e._pick.includes(k))return;e._pick.push(k);bDraw(i);}
-function bUntap(i,p){const e=curEx()[i];if(lessonSession.answered.has(i))return;e._pick.splice(p,1);bDraw(i);}
-function bReset(i){const e=curEx()[i];if(lessonSession.answered.has(i))return;e._pick=[];bDraw(i);}
-function bCheck(i){const e=curEx()[i];if(lessonSession.answered.has(i))return;if(!e._pick.length)return;
- const got=e._pick.map(k=>e._t[k].ar).join(' '),ok=got===e.ans.ar;
- document.getElementById('fb'+i).innerHTML=(ok?`<span class="ok">✓ Correct</span>`:`<span class="no">✗ Not quite — correct order:</span>`)+`<div class="gloss"><div class="ar" style="font-size:1.3rem">${e.ans.ar}</div><div class="az">${esc(e.ans.az)}</div></div>`+(e.why?`<div class="note" style="font-weight:400">${e.why}</div>`:'');
- exDone(i,ok);}
+/* build: tiles stay live after a wrong check, so you can Clear and try again; the first try is what scores */
+function bTap(i,k){const e=curEx()[i];if(e._lock||e._pick.includes(k))return;e._pick.push(k);bDraw(i);}
+function bUntap(i,p){const e=curEx()[i];if(e._lock)return;e._pick.splice(p,1);bDraw(i);}
+function bReset(i){const e=curEx()[i];if(e._lock)return;e._pick=[];bDraw(i);const f=document.getElementById('fb'+i);if(f&&e._tries)f.innerHTML='';}
+function bSolution(i,head){const e=curEx()[i];e._lock=true;const r=document.getElementById('bb'+i);if(r)r.innerHTML='';
+ document.getElementById('fb'+i).innerHTML=head+`<div class="gloss"><div class="ar" style="font-size:1.3rem">${e.ans.ar}</div><div class="az">${esc(e.ans.az)}</div></div>`+(e.why?`<div class="note" style="font-weight:400">${e.why}</div>`:'');}
+function bCheck(i){const e=curEx()[i];if(e._lock||!e._pick.length)return;
+ const got=e._pick.map(k=>e._t[k].ar).join(' '),ok=got===e.ans.ar;e._tries++;
+ if(ok){bSolution(i,e._tries>1?`<span class="ok">✓ Got it on try ${e._tries}</span>`:`<span class="ok">✓ Correct</span>`);if(e._tries===1)exDone(i,true);return;}
+ if(e._tries===1)exDone(i,false);
+ document.getElementById('fb'+i).innerHTML=`<span class="no">✗ Not quite — tap a word to take it back, or Clear and try again.</span>`;
+ const r=document.getElementById('bb'+i);if(r&&!r.querySelector('.giveup'))r.insertAdjacentHTML('beforeend',`<button class="btn sm ghost giveup" onclick="bSolution(${i},'<span class=&quot;no&quot;>Correct order:</span>')">Show answer</button>`);}
 function mTap(i,side,k){const e=curEx()[i];if(lessonSession.answered.has(i))return;const b=document.getElementById(`m${side}${i}_${k}`);if(b.classList.contains('done'))return;
  if(!e._sel||e._sel.side===side){if(e._sel)document.getElementById(`m${e._sel.side}${i}_${e._sel.k}`).classList.remove('sel');e._sel={side,k};b.classList.add('sel');return;}
  const o=document.getElementById(`m${e._sel.side}${i}_${e._sel.k}`);o.classList.remove('sel');
@@ -2902,14 +3431,17 @@ function renderVocab(q){const box=document.getElementById('vocabBox');if(!box)re
    h+=`<details${q?' open':''}><summary>Band ${bnd} · ${posL[p]} <span class="pill-count">(${arr.length})</span></summary><div class="body">${rows(arr)}</div></details>`;});}
  box.innerHTML=h||'<p class="note">No matches.</p>';}
 function filterVocab(q){renderVocab(q);}
-function renderBuild(b){let h=`<p class="lead">Arabic words grow from a <b>3-consonant root</b> poured into fixed <b>patterns</b>. Pick a root:</p>
-  <div class="chips">${Object.keys(ROOTS).map(r=>`<span class="chip" onclick="showRoot('${r}')">${r.replace(/ /g,'·')}</span>`).join('')}</div><div id="rootOut"></div>
-  <div class="hd"><span class="n">📐</span><h2>The core patterns</h2></div>`;
- PATTERNS.forEach(p=>{h+=`<div class="pattern"><div class="tpl">${p.tpl}</div><div><b class="az">${p.az}</b> — ${esc(p.role)}<br><span class="note">e.g. ${esc(p.ex)}</span></div></div>`;});
- b.innerHTML=h;showRoot('k t b');}
-function showRoot(r){const R=ROOTS[r];if(!R)return;
- document.querySelectorAll('#refbody .chips .chip').forEach(c=>c.classList.toggle('on',c.textContent===r.replace(/ /g,'·')));
- document.getElementById('rootOut').innerHTML=`<div class="card"><h3>Root ${R.ar.join(' · ')} <span class="az">(${r})</span></h3>${rows(R.forms.map(f=>({en:f[2],ar:f[0],az:f[1]})))}</div>`;}
+function renderBuild(b){let h=`<p class="lead">Arabic words grow from a <b>3-consonant root</b> poured into fixed <b>patterns</b>. Pick a root to see every real Emirati word it makes:</p>
+  <div class="chips">${ROOTBANK.map((R,i)=>`<span class="chip" data-r="${i}" onclick="showRoot(${i})">${esc(R.r.replace(/ /g,'·'))}</span>`).join('')}</div><div id="rootOut"></div>
+  <div class="hd"><span class="n">📐</span><h2>The patterns, by level</h2></div>`;
+ const lvName={iform:'A1',roots1:'A2',roots2:'B1',roots3:'B2',roots4:'B2'};
+ PAT_ORDER.concat(['I']).forEach(k=>{const p=PATS[k];if(!p)return;const ex=ROOTBANK.filter(R=>R.f[k]).slice(0,3).map(R=>`${R.f[k][1]} = ${R.f[k][2]}`).join(' · ');
+  h+=`<div class="pattern"><div class="tpl">${p.tpl}</div><div><b class="az">${p.az}</b> <span class="tag">${lvName[p.lvl]||''}</span> — ${esc(p.name)}<br><span class="note">e.g. ${esc(ex)}</span></div></div>`;});
+ b.innerHTML=h;showRoot(0);}
+function showRoot(i){const R=ROOTBANK[i];if(!R)return;
+ document.querySelectorAll('#refbody .chips .chip[data-r]').forEach(c=>c.classList.toggle('on',+c.dataset.r===i));
+ const order=['I'].concat(PAT_ORDER);
+ document.getElementById('rootOut').innerHTML=`<div class="card"><h3>Root ${R.ar.split(' ').join(' · ')} <span class="az">(${esc(R.r)})</span> — ${esc(R.en)}</h3>${rows(order.filter(k=>R.f[k]).map(k=>({en:R.f[k][2],ar:R.f[k][0],az:R.f[k][1],note:PATS[k].az})))}</div>`;}
 function transliterate(w){w=w.toLowerCase().replace(/[^a-z]/g,'');let ar='',az='',i=0;
  while(i<w.length){const two=w.slice(i,i+2);if(DIGRAPH[two]){ar+=DIGRAPH[two][0];az+=DIGRAPH[two][1];i+=2;continue;}
   const c=w[i];if(PHON[c]){ar+=PHON[c][0];az+=PHON[c][1];}else{ar+=c;az+=c;}i++;}return{ar,az};}
@@ -2927,36 +3459,186 @@ function doImport(w){const out=document.getElementById('impOut');if(!out)return;
  frames.forEach(f=>{h+=`<div class="gloss" style="margin:10px 0"><div class="ar">${f[0].replace('…',t.ar)}</div><div class="az">${esc(f[1])}</div><div class="en note">${esc(f[2])}</div></div>`;});
  h+=`</div><div class="callout">Transliteration is approximate — say it, an Emirati will get it.</div>`;out.innerHTML=h;}
 const TEXTS=[
-{level:"A1",title:"About me",
- en:"Hello! My name is Sami. I'm from Russia, but now I live in Dubai. I have a small family: a father, a mother, a brother and a sister. My father is a teacher and my mother works at a company. I have a nice apartment near the sea. Every day I go to work early. I work at a company too. I speak a little Arabic, but I learn every day. I love coffee and I love the desert. The weather here is very hot, but it's okay. I'm happy in the Emirates.",
- ar:"مَرْحَبا! أنا اِسْمي سامي. أنا مِنْ روسْيا، بَسْ الحِيْنْ ساكِنْ فِيْ دُبَيْ. عِنْدي أهَلْ صْغيرْ: أُبوي، أُمّي، أخوي وْ أُخْتي. أُبوي مْدَرِّسْ وْ أُمّي تِشْتِغِلْ فِيْ شَرِكَة. عِنْدي شَقّة حِلوَة يَمّ البَحَرْ. كِلْ يومْ أسيرْ الدَّوامْ بَدْري. أنا بَعَدْ أشْتِغِلْ فِيْ شَرِكَة. أرْمِسْ عَرَبي شْوَيْ، بَسْ أتْعَلَّمْ كِلْ يومْ. أحِبّ القَهْوَة وْ أحِبّ البَرّ. الجَوّ هِني وايِدْ حَرّ، بَسْ عادي. أنا مَبْسوطْ فِيْ الإماراتْ.",
- az:"mar7aba! ana ismi Sami. ana min Russia, bas el7een saakin fee Dubai. 3indi ahal sgheer: ubooy, ommi, akhooy wo okhti. ubooy mdarris wo ommi tishteghel fee shareka. 3indi sheggah 7elwa yamm el ba7ar. kil youm aseer el dawaam badri. ana ba3ad ashteghel fee shareka. armes 3arabi shway, bas at3allam kil youm. a7ebb el gahwa wo a7ebb el barr. el jaw hini wayed 7arr, bas 3aadi. ana mabsoot fee el Emaraat."},
-{level:"A2",title:"My weekend & my past",
- en:"Yesterday was Friday, so I was free. In the morning I slept until ten, then I drank coffee and read a book. After that I called my friends and we went to the desert. The weather was amazing, so we stayed there until the evening. We ate and drank tea, and honestly it was really nice. I used to live in Russia, and there the weather was cold. Now I live in Dubai and I work every day. Tomorrow I'll go back to work, so I have to sleep early. Next weekend I want to go to the sea with my brother. I want to learn Arabic well and talk with people.",
- ar:"أمْسْ كانْ يومْ الجُمْعَة، عَشانْ چيْ كِنِتْ فاضي. الصُّبِحْ رَقَدْتْ لَحَدّ عَشْرْ، بَعْدَيْنْ شِرِبْتْ قَهْوَة وْ قَريْتْ كِتابْ. بَعَدْ چِذي اتّصَلْتْ عَلى رَبْعي وْ رِحْنا البَرّ. الجَوّ كانْ رَوْعَة، عَشانْ چيْ قِعَدْنا هِناكْ لَحَدّ المَسا. أكَلْنا وْ شِرِبْنا چايْ، وْ بِصَراحَة كانْ وايِدْ حِلو. كِنِتْ ساكِنْ فِيْ روسْيا، وْ هِناكْ الجَوّ كانْ بارِدْ. الحِيْنْ ساكِنْ فِيْ دُبَيْ وْ أشْتِغِلْ كِلْ يومْ. باچِرْ بَرْجَعْ الدَّوامْ، عَشانْ چيْ لازِمْ أرْقُدْ بَدْري. الوِيْكِنْدْ الياي أبا أسيرْ البَحَرْ وِيا أخوي. أبا أتْعَلَّمْ عَرَبي زِيْنْ وْ أرْمِسْ وِيا النّاسْ.",
- az:"ams kaan youm el yum3a, 3ashan chee kint faadhi. el sub7 ragadt la7add 3ashar, ba3dain shiribt gahwa wo garait kitaab. ba3ad chidhi ittasalt 3ala rab3i wo ri7na el barr. el jaw kaan raw3a, 3ashan chee gi3adna hinaak la7add el masa. akalna wo shiribna chai, wo bsara7a kaan wayed 7elo. kint saakin fee Russia, wo hinaak el jaw kaan baarid. el7een saakin fee Dubai wo ashteghel kil youm. baacher barja3 el dawaam, 3ashan chee laazim argud badri. el weekend el yaay aba aseer el ba7ar wiya akhooy. aba at3allam 3arabi zain wo armes wiya el naas."},
-{level:"B1",title:"Opinions & plans",
- en:"Honestly, I think Dubai is the best city in the Emirates. My friend told me the weather in winter is amazing, and I feel he's right. If I have time on the weekend, I'll go to the sea or the desert. I think learning a language is very important. I mean, if you talk with people every day, you learn fast, but if you only read books, it's slow. Last year I didn't know much Arabic, but now I understand well. Sometimes it's hard, and sometimes I make mistakes, but it's okay. What do you think — is Arabic hard? For me, it's not hard, it just needs patience. Anyway, I want to keep learning until I speak well.",
- ar:"بِصَراحَة، أعْتِقِدْ إنّ دُبَيْ أحْسَنْ مَدينَة فِيْ الإماراتْ. رِبْعي قالْ لي إنّ الجَوّ فِيْ الشِّتا رَوْعَة، وْ أحِسّ إنَّه صادِقْ. إذا عِنْدي وَقِتْ فِيْ الوِيْكِنْدْ، بَسيرْ البَحَرْ أوْ البَرّ. أعْتِقِدْ إنّ تَعَلُّمْ اللُّغَة وايِدْ مُهِمّ. يَعْني، إذا تِرْمِسْ وِيا النّاسْ كِلْ يومْ، تِتْعَلَّمْ بْسُرْعَة، بَسْ إذا بَسْ تِقْرا كُتُبْ، يْصيرْ بْطيءْ. السَّنَة اللّي فاتَتْ ما كِنِتْ أعْرَفْ وايِدْ عَرَبي، بَسْ الحِيْنْ أفْهَمْ زِيْنْ. أحْياناً صَعِبْ، وْ أحْياناً أغْلَطْ، بَسْ عادي. شُو رايَكْ — العَرَبي صَعِبْ؟ بِالنِّسْبَة لي، مُبْ صَعِبْ، بَسْ يِبْغى صَبِرْ. عَلى كِلْ حالْ، أبا أضِلّ أتْعَلَّمْ لَحَدّ ما أرْمِسْ زِيْنْ.",
- az:"bsara7a, a3teged enna Dubai a7san madeena fee el Emaraat. rab3i gaal li enna el jaw fee el shita raw3a, wo a7ess ennah saadig. edha 3indi wagt fee el weekend, baseer el ba7ar aw el barr. a3teged enna ta3allum el lugha wayed muhim. ya3ni, edha tirmes wiya el naas kil youm, tit3allam bsur3a, bas edha bas tigra kutub, yseer btee'. el sana elly faatat ma kint a3ref wayed 3arabi, bas el7een afham zain. a7yaanan sa3ab, wo a7yaanan aghlat, bas 3aadi. shoo rayek — el 3arabi sa3ab? bilnisba li, mub sa3ab, bas yibgha sabr. 3ala kil 7aal, aba adhill at3allam la7add ma armes zain."},
-{level:"B2",title:"Ten years here",
- en:"I've been living in the Emirates for ten years now. When I first arrived, I didn't know a single word of Arabic, and honestly it was hard. But little by little I started to understand, and now I speak a lot. My work is nice and my manager is well-known and generous. Although the summer is extremely hot, I love this country, because the people are kind. By the way, the most important thing when you learn a language is not to be afraid to speak. The more you talk, the more you learn — I wish someone had told me that at the beginning. I hope to stay here a long time, and God willing my kids will grow up speaking two languages. Anyway, whoever wants to learn should just start, and not wait.",
- ar:"أنا ساكِنْ فِيْ الإماراتْ مِنْ عَشْرْ سِنينْ الحِيْنْ. أوّلْ ما وْصَلْتْ، ما كِنِتْ أعْرَفْ ولا كِلْمَة عَرَبي، وْ بِصَراحَة كانْ صَعِبْ. بَسْ شْوَيْ شْوَيْ بَدَيْتْ أفْهَمْ، وْ الحِيْنْ أرْمِسْ وايِدْ. شِغْلي حِلو وْ مُديري مَعْروفْ وْ كَريمْ. مَعَ إنّ الصَّيْفْ حَرّ موتْ، بَسْ أحِبّ هالدَّوْلَة، عَشانْ النّاسْ طَيّبينْ. عَلى فِكْرَة، أهَمّ شِيْ لَمّا تِتْعَلَّمْ لُغَة، إنَّكْ ما تْخافْ تِرْمِسْ. كِلْ ما تِرْمِسْ، كِلْ ما تِتْعَلَّمْ — يا لَيْتْ أحَدْ قالْ لي چِذي مِنْ البِدايَة. أتْمَنّى أضِلّ هِني وَقِتْ طَويلْ، وْ إنْ شاءَ الله عْيالي بَيِكْبَرونْ يِرْمِسونْ لُغَتَيْنْ. عَلى كِلْ حالْ، اللّي يْبا يِتْعَلَّمْ لازِمْ بَسْ يِبْدا، وْ ما يِنْتِظِرْ.",
- az:"ana saakin fee el Emaraat min 3ashar sneen el7een. awwal ma wsalt, ma kint a3ref wala kilma 3arabi, wo bsara7a kaan sa3ab. bas shway shway badait afham, wo el7een armes wayed. shighli 7elo wo mudeeri ma3roof wo kareem. ma3a enna el sayf 7arr moot, bas a7ebb hal-dawla, 3ashaan el naas tayybeen. 3ala fikra, ahamm shai lamma tit3allam lugha, ennak ma tkhaaf tirmes. kil ma tirmes, kil ma tit3allam — yalait a7ad gaal li chidhi min el bidaaya. atmanna adhill hini wagt taweel, wo in shaa Allah 3yaali bayikbaroon yirmisoon lughatain. 3ala kil 7aal, elly yiba yit3allam laazim bas yibda, wo ma yintidhir."},
+{level:"A1",title:"About me",lines:[
+ ["مَرْحَبا! أنا اِسْمي سامي.","mar7aba! ana ismi Sami.","Hello! My name is Sami."],
+ ["أنا مِنْ روسْيا، بَسْ الحِيْنْ ساكِنْ فِيْ دُبَيْ.","ana min Russia, bas el7een saakin fee Dubai.","I'm from Russia, but now I live in Dubai."],
+ ["عِنْدي أهَلْ صْغيرْ: أُبوي، أُمّي، أخوي وْ أُخْتي.","3indi ahal sgheer: ubooy, ommi, akhooy wo okhti.","I have a small family: my dad, my mum, my brother and my sister."],
+ ["أُبوي مْدَرِّسْ، وْ أُمّي تِشْتِغِلْ فِيْ شَرِكَة.","ubooy mdarris, wo ommi tishteghel fee shareka.","My dad is a teacher, and my mum works at a company."],
+ ["عِنْدي شَقّة حِلْوَة يَمّ البَحَرْ.","3indi shigga 7elwa yamm el ba7ar.","I have a nice flat near the sea."],
+ ["كِلْ يومْ أسيرْ الدَّوامْ بَدْري.","kil youm aseer el dawaam badri.","Every day I go to work early."],
+ ["أرْمِسْ عَرَبي شْوَيْ، بَسْ أتْعَلَّمْ كِلْ يومْ.","armes 3arabi shway, bas at3allam kil youm.","I speak a little Arabic, but I learn every day."],
+ ["أحِبّ القَهْوَة وْ أحِبّ البَرّ.","a7ebb el gahwa wo a7ebb el barr.","I love coffee and I love the desert."],
+ ["الجَوّ هِني وايِدْ حَرّ، بَسْ عادي.","el jaw hini wayed 7arr, bas 3aadi.","The weather here is very hot, but it's OK."],
+ ["أنا مَبْسوطْ فِيْ الإماراتْ.","ana mabsoot fee el Emaraat.","I'm happy in the Emirates."]]},
+{level:"A1",title:"My son Ali",lines:[
+ ["هٰذا وَلَدي، اِسْمَه عَلي.","haadha waladi, ismah 3ali.","This is my son, his name is Ali."],
+ ["عُمْرَه خَمْسْ سْنينْ.","3umrah khams sneen.","He's five years old."],
+ ["عَلي صْغيرْ، بَسْ وايِدْ شاطِرْ.","3ali sgheer, bas wayed shaatir.","Ali is little, but very clever."],
+ ["كِلْ يومْ يْروحْ المَدْرَسَة بَدْري.","kil youm yroo7 el madrasa badri.","Every day he goes to school early."],
+ ["يْحِبّ الطّابَة وْ يْحِبّ السَّيّاراتْ.","y7ebb el taaba wo y7ebb el sayyaaraat.","He loves the ball and he loves cars."],
+ ["ما يْحِبّ الحَليبْ، بَسْ يْحِبّ العَصيرْ.","ma y7ebb el 7aleeb, bas y7ebb el 3aseer.","He doesn't like milk, but he likes juice."],
+ ["اليومْ هُوْ تَعْبانْ شْوَيْ.","el youm hu ta3baan shway.","Today he's a bit tired."],
+ ["أقولَه: إنْتَ يوعانْ؟","agoolah: enta yoo3aan?","I ask him: “Are you hungry?”"],
+ ["يْقولْ: لا، أبا مايْ بَسْ.","ygool: la, aba maay bas.","He says: “No, I just want water.”"],
+ ["عِنْدَه أُخْتْ صْغيرَة، اِسْمْها مَرْيَمْ.","3indah okht sgheera, ismha Maryam.","He has a little sister, her name is Maryam."],
+ ["عُمُرْها سَنَة بَسْ.","3umurha sana bas.","She's only one year old."],
+ ["هٰذا بِيْتْنا، وْ إحْنا مَبْسوطينْ.","haadha baitna, wo e7na mabsooteen.","This is our home, and we're happy."]]},
+{level:"A1",title:"At the café",lines:[
+ ["— مَرْحَبا! شُو تْبا؟","— mar7aba! shoo taba?","— Hello! What would you like?"],
+ ["— أبا قَهْوَة، لو سَمَحْتْ.","— aba gahwa, low sama7t.","— I'd like a coffee, please."],
+ ["— كِبيرَة وَلّا صْغيرَة؟","— kbeera walla sgheera?","— Large or small?"],
+ ["— صْغيرَة. بْكَمْ؟","— sgheera. bkam?","— Small. How much?"],
+ ["— عَشَرَة دَراهِمْ.","— 3ashara daraahim.","— Ten dirhams."],
+ ["— زِيْنْ. وْ عِنْدْكُمْ كيكْ؟","— zain. wo 3indkum keek?","— OK. And do you have cake?"],
+ ["— هَيْه، عِنْدْنا كيكْ شوكولاتَة.","— haih, 3indna keek shokolaata.","— Yes, we have chocolate cake."],
+ ["— لا، شُكْراً. ما أبا كيكْ، بَسْ قَهْوَة.","— la, shukran. ma aba keek, bas gahwa.","— No, thanks. I don't want cake, just coffee."],
+ ["— تْفَضَّلْ.","— tfaddal.","— Here you are."],
+ ["— شُكْراً. وِيْنْ الحَمّامْ؟","— shukran. wain el 7ammaam?","— Thanks. Where's the bathroom?"],
+ ["— هِناكْ، يَمّ البابْ.","— hinaak, yamm el baab.","— Over there, next to the door."]]},
+
+{level:"A2",title:"My weekend & my past",lines:[
+ ["أمْسْ كانْ يومْ الجُمْعَة، عَشانْ چِذي كِنِتْ فاضي.","ams kaan youm el yum3a, 3ashaan chidhi kint faadhi.","Yesterday was Friday, so I was free."],
+ ["الصُّبِحْ رَقَدْتْ لَيْنْ السّاعَة عَشَرَة، بَعْدَيْنْ شِرِبْتْ قَهْوَة وْ قَرَيْتْ كِتابْ.","el sub7 ragadt lain el saa3a 3ashara, ba3dain shiribt gahwa wo garait kitaab.","In the morning I slept until ten, then I drank coffee and read a book."],
+ ["بَعَدْ چِذي اِتّصَلْتْ عَلى رَبْعي وْ رِحْنا البَرّ.","ba3ad chidhi ittasalt 3ala rab3i wo ri7na el barr.","After that I called my friends and we went to the desert."],
+ ["الجَوّ كانْ رَوْعَة، فَ قِعَدْنا هِناكْ لَيْنْ المَغْرِبْ.","el jaw kaan raw3a, fa gi3adna hinaak lain el maghrib.","The weather was amazing, so we stayed there until sunset."],
+ ["أكَلْنا وْ شِرِبْنا چايْ، وْ بِصَراحَة كانْ وايِدْ حِلو.","akalna wo shiribna chai, wo bsara7a kaan wayed 7elo.","We ate and drank tea, and honestly it was really nice."],
+ ["قَبِلْ كِنِتْ ساكِنْ فِيْ روسْيا، وْ هِناكْ الجَوّ كانْ بارِدْ.","gabel kint saakin fee Russia, wo hinaak el jaw kaan baarid.","Before, I used to live in Russia, and the weather there was cold."],
+ ["الحِيْنْ ساكِنْ فِيْ دُبَيْ وْ أشْتِغِلْ كِلْ يومْ.","el7een saakin fee Dubai wo ashteghel kil youm.","Now I live in Dubai and I work every day."],
+ ["باچِرْ بَرْجَعْ الدَّوامْ، عَشانْ چِذي لازِمْ أرْقُدْ بَدْري.","baacher barja3 el dawaam, 3ashaan chidhi laazim argud badri.","Tomorrow I'll go back to work, so I have to sleep early."],
+ ["الوِيكِنْدْ الياي أبا أسيرْ البَحَرْ وِيا أخوي.","el weekend el yaay aba aseer el ba7ar wiya akhooy.","Next weekend I want to go to the sea with my brother."],
+ ["أبا أتْعَلَّمْ عَرَبي زِيْنْ وْ أرْمِسْ وِيا النّاسْ.","aba at3allam 3arabi zain wo armes wiya el naas.","I want to learn Arabic well and talk with people."]]},
+{level:"A2",title:"Morning rush",lines:[
+ ["اليومْ الصُّبِحْ كِنّا مِتْأخْرينْ.","el youm el sub7 kinna mit'akhreen.","This morning we were running late."],
+ ["عَلي ما قِعَدْ مِنْ النّومْ بَدْري.","3ali ma gi3ad min el noom badri.","Ali didn't wake up early."],
+ ["قِلْتْ لَه: قومْ يا عَلي! يَلّا، بْسُرْعَة!","gilt lah: goom ya 3ali! yalla, bsur3a!","I told him: “Get up, Ali! Come on, faster!”"],
+ ["قِعَدْ وْ قالْ: أنا تَعْبانْ، أبا أرْقُدْ شْوَيْ.","gi3ad wo gaal: ana ta3baan, aba argud shway.","He woke up and said: “I'm tired, I want to sleep a bit.”"],
+ ["قِلْتْ لَه: لا، ما فيه وَقِتْ. غَسِّلْ وَيْهَكْ وْ اِلْبَسْ هْدومَكْ.","gilt lah: la, ma fee wagt. ghassil waihak wo ilbas hdoomak.","I said: “No, there's no time. Wash your face and put on your clothes.”"],
+ ["بَعْدَيْنْ قِعَدْنا عَلى الرّيوقْ.","ba3dain gi3adna 3ala el ryoog.","Then we sat down to breakfast."],
+ ["قِلْتْ: كِلْ يا حَبيبي، وْ اِشْرَبْ الحَليبْ.","gilt: kil ya 7abeebi, wo ishrab el 7aleeb.","I said: “Eat, sweetie, and drink the milk.”"],
+ ["مَرْيَمْ كانَتْ تْصيحْ، عَشانْ تْبا لَعْبَة عَلي.","Maryam kaanat tseeh, 3ashaan taba la3bat 3ali.","Maryam was crying, because she wanted Ali's toy."],
+ ["قِلْتْ لِعَلي: عَطيها اللَّعْبَة، شْوَيْ بَسْ.","gilt l-3ali: 3ateeha el la3ba, shway bas.","I told Ali: “Give her the toy, just for a bit.”"],
+ ["عَلي عَطاها اللَّعْبَة، وْ مَرْيَمْ ضِحْكَتْ.","3ali 3ataaha el la3ba, wo Maryam dhi7kat.","Ali gave her the toy, and Maryam laughed."],
+ ["السّاعَة سَبْعَة وْ نُصّ طِلَعْنا مِنْ البِيْتْ.","el saa3a sab3a wo nuss tila3na min el bait.","At half past seven we left the house."],
+ ["باچِرْ بَقومْ بَدْري، إنْ شاءَ الله!","baacher bagoom badri, in shaa Allah!","Tomorrow I'll get up early, God willing!"]]},
+{level:"A2",title:"At the mall",lines:[
+ ["أمْسْ رِحِتْ المولْ وِيا رَبْعي.","ams ri7t el mall wiya rab3i.","Yesterday I went to the mall with my friends."],
+ ["المولْ كانْ زَحْمَة وايِدْ، عَشانْ كانْ يومْ الجُمْعَة.","el mall kaan za7ma wayed, 3ashaan kaan youm el yum3a.","The mall was very crowded, because it was Friday."],
+ ["أوّلْ شَيْ، أكَلْنا فِيْ مَطْعَمْ لِبْناني.","awwal shai, akalna fee mat3am libnaani.","First, we ate at a Lebanese restaurant."],
+ ["أنا أكَلْتْ شاوَرْما، وْ رَبيعي أكَلْ بيرْقَرْ.","ana akalt shaawarma, wo rabee3i akal burger.","I ate shawarma, and my friend ate a burger."],
+ ["بَعْدَيْنْ اِشْتَرَيْتْ هْدومْ يِديدَة حَقّ العيدْ.","ba3dain ishtarait hdoom yedeeda 7ag el 3eed.","Then I bought new clothes for Eid."],
+ ["القَميصْ كانْ حِلو، بَسْ غالي شْوَيْ.","el gamees kaan 7elo, bas ghaali shway.","The shirt was nice, but a bit expensive."],
+ ["قِلْتْ لِلْبَيّاعْ: فيه خَصِمْ؟","gilt lel bayyaa3: fee khasm?","I asked the shop assistant: “Is there a discount?”"],
+ ["قالْ: هَيْه، عَشَرَة بِالمِيَة.","gaal: haih, 3ashara bil miya.","He said: “Yes, ten percent.”"],
+ ["بَعْدَيْنْ شِرِبْنا قَهْوَة وْ رَمَسْنا وايِدْ.","ba3dain shiribna gahwa wo ramasna wayed.","Then we drank coffee and chatted a lot."],
+ ["رِجَعْتْ البِيْتْ السّاعَة عَشَرَة بِاللَّيْلْ.","rija3t el bait el saa3a 3ashara bil lail.","I got home at ten at night."],
+ ["الأُسْبوعْ الياي بَنْروحْ السّينَما.","el usboo3 el yaay banroo7 el seenama.","Next week we'll go to the cinema."]]},
+
+{level:"B1",title:"Opinions & plans",lines:[
+ ["بِصَراحَة، أعْتِقِدْ إنّ دُبَيْ أحْسَنْ مَدينَة فِيْ الإماراتْ.","bsara7a, a3teged enna Dubai a7san madeena fee el Emaraat.","Honestly, I think Dubai is the best city in the Emirates."],
+ ["رَبيعي قالْ لي إنّ الجَوّ فِيْ الشِّتا رَوْعَة، وْ أحِسّ إنَّه صادِقْ.","rabee3i gaal li enna el jaw fee el shita raw3a, wo a7ess ennah saadig.","My friend told me the weather in winter is amazing, and I feel he's right."],
+ ["إذا عِنْدي وَقِتْ فِيْ الوِيكِنْدْ، بَسيرْ البَحَرْ أوْ البَرّ.","edha 3indi wagt fee el weekend, baseer el ba7ar aw el barr.","If I have time at the weekend, I'll go to the sea or the desert."],
+ ["أعْتِقِدْ إنّ تَعَلُّمْ اللُّغَة وايِدْ مُهِمّ.","a3teged enna ta3allum el lugha wayed muhimm.","I think learning a language is very important."],
+ ["يَعْني، إذا تِرْمِسْ وِيا النّاسْ كِلْ يومْ، تِتْعَلَّمْ بْسُرْعَة.","ya3ni, edha tirmes wiya el naas kil youm, tit3allam bsur3a.","I mean, if you talk with people every day, you learn fast."],
+ ["بَسْ إذا تِقْرا كُتُبْ بَسْ، بَتِتْعَلَّمْ شْوَيْ شْوَيْ.","bas edha tigra kutub bas, batit3allam shway shway.","But if you only read books, you'll learn slowly."],
+ ["السَّنَة اللّي فاتَتْ ما كِنِتْ أعْرَفْ وايِدْ عَرَبي، بَسْ الحِيْنْ أفْهَمْ زِيْنْ.","el sana elly faatat ma kint a3ref wayed 3arabi, bas el7een afham zain.","Last year I didn't know much Arabic, but now I understand well."],
+ ["أحْياناً صَعْبَة، وْ أحْياناً أغْلَطْ، بَسْ عادي.","a7yaanan sa3ba, wo a7yaanan aghlat, bas 3aadi.","Sometimes it's hard, and sometimes I make mistakes, but it's OK."],
+ ["شُو رايَكْ؟ العَرَبي صَعِبْ؟","shoo rayek? el 3arabi sa3b?","What do you think? Is Arabic hard?"],
+ ["بِالنِّسْبَة لي، مُبْ صَعِبْ، بَسْ يِبا لَه صَبِرْ.","bilnisba li, mub sa3b, bas yiba lah sabr.","For me, it's not hard, it just needs patience."],
+ ["عَلى كِلْ حالْ، بَظِلّ أتْعَلَّمْ لَيْنْ أرْمِسْ زِيْنْ.","3ala kil 7aal, badhill at3allam lain armes zain.","Anyway, I'll keep learning until I speak well."]]},
+{level:"B1",title:"At the park",lines:[
+ ["كِلْ جُمْعَة ناخِذْ اليَهّالْ الحَديقَة.","kil yum3a naakhidh el yahhaal el 7adeega.","Every Friday we take the kids to the park."],
+ ["عَلي يْحِبّ يِلْعَبْ كورَة، وْ مَرْيَمْ تْحِبّ المَرْجيحَة.","3ali y7ebb yil3ab koora, wo Maryam t7ebb el marjee7a.","Ali loves playing football, and Maryam loves the swing."],
+ ["أمْسْ عَلي قالْ لي: أُبوي، خَلّني ألْعَبْ وِيا العْيالْ الثّانْيينْ.","ams 3ali gaal li: ubooy, khallni al3ab wiya el 3yaal el thaanyeen.","Yesterday Ali said to me: “Dad, let me play with the other kids.”"],
+ ["قِلْتْ لَه: زِيْنْ، بَسْ دِيرْ بالَكْ، وْ لا تِبْعَدْ.","gilt lah: zain, bas diir baalak, wo la tib3ad.","I told him: “OK, but be careful, and don't go far.”"],
+ ["بَعَدْ شْوَيْ، سِمَعْتْ مَرْيَمْ تْصيحْ.","ba3ad shway, sima3t Maryam tseeh.","After a while, I heard Maryam crying."],
+ ["طِلَعْ إنَّها طاحَتْ مِنْ المَرْجيحَة.","tila3 ennaha taa7at min el marjee7a.","It turned out she had fallen off the swing."],
+ ["قِلْتْ لْها: شُو فيچْ؟ وِيْنْ يْعَوْرِچْ؟","gilt lha: shoo feech? wain y3awrich?","I said: “What's wrong? Where does it hurt?”"],
+ ["قالَتْ: إيدي! بَسْ مُبْ وايِدْ.","gaalat: eedi! bas mub wayed.","She said: “My hand! But not much.”"],
+ ["قِلْتْ لْها: مَعْلَيْشْ يا حَبيبْتي. إذا ما صِحْتي، بَنِشْتِري آيِسْ كْريمْ.","gilt lha: ma3laish ya 7abeebti. edha ma si7ti, banishtri ays kreem.","I told her: “Never mind, sweetheart. If you stop crying, we'll buy ice cream.”"],
+ ["مَرْيَمْ ضِحْكَتْ وْ قالَتْ: خَلاصْ، أنا زِيْنَة!","Maryam dhi7kat wo gaalat: khalaas, ana zaina!","Maryam laughed and said: “That's it, I'm fine!”"],
+ ["عَ المَغْرِبْ رِجَعْنا البِيْتْ تَعْبانينْ بَسْ مِسْتانْسينْ.","3al maghrib rija3na el bait ta3baaneen bas mistaanseen.","At sunset we went home tired but happy."],
+ ["أنا فَخورْ فيهُمْ: ما تْعارْكوا ولا مَرّة اليومْ!","ana fakhoor feehum: ma t3aarkaw wala marra el youm!","I'm proud of them: they didn't fight once today!"]]},
+{level:"B1",title:"A night in the desert",lines:[
+ ["فِيْ الشِّتا، الإماراتِيّينْ يْحِبّونْ البَرّ.","fee el shita, el emaaraatiyyeen y7ebboon el barr.","In winter, Emiratis love the desert."],
+ ["الأُسْبوعْ اللّي فاتْ سَوَّيْنا كَشْتَة وِيا أهْلي.","el usboo3 elly faat sawwaina kashta wiya ahli.","Last week we went on a desert camping trip with my family."],
+ ["حَمَّلْنا السَّيّارَة: خَيْمَة، حَطَبْ، أكِلْ وْ مايْ.","7ammalna el sayyaara: khaima, 7atab, akil wo maay.","We loaded the car: a tent, firewood, food and water."],
+ ["الدَّرِبْ كانْ طَويلْ، بَسْ الجَوّ كانْ رَوْعَة.","el darb kaan taweel, bas el jaw kaan raw3a.","The road was long, but the weather was amazing."],
+ ["لَمّا وْصَلْنا، اليَهّالْ رِكْضوا فِيْ الرَّمِلْ.","lamma wsalna, el yahhaal rikdhaw fee el ramil.","When we arrived, the kids ran around in the sand."],
+ ["أنا وْ أخوي نَصَبْنا الخَيْمَة.","ana wo akhooy nasabna el khaima.","My brother and I put up the tent."],
+ ["بِاللَّيْلْ شَعَلْنا النّارْ وْ سَوَّيْنا چايْ كَرَكْ.","bil lail sha3alna el naar wo sawwaina chai karak.","At night we lit the fire and made karak tea."],
+ ["أُبوي قالْ إنّ أيّامْ زَمانْ كانوا يْسيرونْ البَرّ عَلى البوشْ.","ubooy gaal enna ayyaam zamaan kaanaw yseeroon el barr 3ala el boosh.","My dad said that in the old days they went to the desert on camels."],
+ ["لَوْ ما فيه سَيّاراتْ، چانْ تِعَبْنا وايِدْ!","law ma fee sayyaaraat, chaan ti3abna wayed!","If there were no cars, we'd get really tired!"],
+ ["السَّما كانَتْ مَلْيانَة نْجومْ.","el sama kaanat malyaana njoom.","The sky was full of stars."],
+ ["أعْتِقِدْ إنّ هٰذي أحْلى كَشْتَة سَوَّيْناها.","a3teged enna haadhi a7la kashta sawwainaaha.","I think this is the best camping trip we've had."],
+ ["إنْ شاءَ الله نِرْجَعْ الشَّهَرْ الياي.","in shaa Allah nirja3 el shahar el yaay.","God willing, we'll go back next month."]]},
+
+{level:"B2",title:"Ten years here",lines:[
+ ["أنا ساكِنْ فِيْ الإماراتْ مِنْ عَشْرْ سْنينْ.","ana saakin fee el Emaraat min 3ashar sneen.","I've been living in the Emirates for ten years."],
+ ["أوّلْ ما وْصَلْتْ، ما كِنِتْ أعْرَفْ ولا كِلْمَة عَرَبي، وْ بِصَراحَة كانْ صَعِبْ.","awwal ma wsalt, ma kint a3ref wala kilma 3arabi, wo bsara7a kaan sa3b.","When I first arrived, I didn't know a single word of Arabic, and honestly it was hard."],
+ ["بَسْ شْوَيْ شْوَيْ بَدَيْتْ أفْهَمْ، وْ الحِيْنْ أرْمِسْ وايِدْ.","bas shway shway badait afham, wo el7een armes wayed.","But little by little I started to understand, and now I speak a lot."],
+ ["شِغْلي حِلو، وْ مُديري مَعْروفْ وْ كَريمْ.","shighli 7elo, wo mudeeri ma3roof wo kareem.","My job is nice, and my manager is well-known and generous."],
+ ["مَعَ إنّ الصَّيْفْ حَرّ موتْ، بَسْ أحِبّ هالبَلَدْ، عَشانْ النّاسْ طَيّبينْ.","ma3a enna el saif 7arr moot, bas a7ebb hal balad, 3ashaan el naas tayybeen.","Although the summer is boiling hot, I love this country, because the people are kind."],
+ ["عَلى فِكْرَة، أهَمّ شَيْ لَمّا تِتْعَلَّمْ لُغَة إنَّكْ ما تْخافْ تِرْمِسْ.","3ala fikra, ahamm shai lamma tit3allam lugha ennak ma tkhaaf tirmes.","By the way, the most important thing when you learn a language is not to be afraid to speak."],
+ ["كِلْ ما رَمَسْتْ أكْثَرْ، كِلْ ما تْعَلَّمْتْ أكْثَرْ.","kil ma ramast akthar, kil ma t3allamt akthar.","The more you speak, the more you learn."],
+ ["يا لَيْتْ حَدْ قالْ لي چِذي مِنْ البِدايَة!","yalait 7ad gaal li chidhi min el bidaaya!","I wish someone had told me that at the start!"],
+ ["أتْمَنّى أظِلّ هِني وَقِتْ طَويلْ.","atmanna adhill hini wagt taweel.","I hope to stay here a long time."],
+ ["وْ إنْ شاءَ الله عْيالي بَيِكْبَرونْ وْ هُمْ يِرْمِسونْ لُغَتَيْنْ.","wo in shaa Allah 3yaali bayikbaroon wo hum yirmisoon lughatain.","And God willing my kids will grow up speaking two languages."],
+ ["عَلى كِلْ حالْ، اللّي يْبا يِتْعَلَّمْ، لازِمْ يِبْدا بَسْ، وْ ما يِنْطِرْ.","3ala kil 7aal, elly yaba yit3allam, laazim yibda bas, wo ma yintir.","Anyway, whoever wants to learn just has to start, and not wait."]]},
+{level:"B2",title:"A rough day at work",lines:[
+ ["اليومْ كانْ يومْ صَعِبْ وايِدْ.","el youm kaan youm sa3b wayed.","Today was a really tough day."],
+ ["أوّلْ ما وْصَلْتْ الدَّوامْ، الكَهْرَبا اِنْطَفَتْ فِيْ المَكْتَبْ كِلَّه.","awwal ma wsalt el dawaam, el kahraba intifat fee el maktab killah.","As soon as I got to work, the power went off in the whole office."],
+ ["وْ بِسَبَبْ هٰذا، النِّتْ اِنْقِطَعْ ساعْتَيْنْ.","wo bsabab haadha, el net ingita3 saa3tain.","And because of that, the internet was cut off for two hours."],
+ ["المُديرْ كانْ مِسْتَعْجِلْ، عَشانْ عِنْدَه اِجْتِماعْ وِيا عَميلْ مُهِمّ.","el mudeer kaan mista3jil, 3ashaan 3indah ijtimaa3 wiya 3ameel muhimm.","The manager was in a hurry, because he had a meeting with an important client."],
+ ["قالْ لي: لازِمْ تْخَلِّصْ التَّقْريرْ قَبِلْ السّاعَة عَشَرَة.","gaal li: laazim tkhalles el tagreer gabel el saa3a 3ashara.","He told me: “You have to finish the report before ten.”"],
+ ["مَعَ إنّي حاوَلْتْ، ما قِدَرْتْ أخَلِّصَه بِدونْ نِتْ.","ma3a enni 7aawalt, ma gidart akhallsah bdoon net.","Although I tried, I couldn't finish it without internet."],
+ ["فَ اِتّصَلْتْ عَلى زَميلي، وْ ساعَدْني.","fa ittasalt 3ala zameeli, wo saa3adni.","So I called my colleague, and he helped me."],
+ ["خَلَّصْنا التَّقْريرْ بِالضَّبْطْ عَلى الوَقِتْ.","khallasna el tagreer bil dhabt 3ala el wagt.","We finished the report exactly on time."],
+ ["المُديرْ قالْ: كَفو عَلَيْكُمْ، ما قَصَّرْتوا!","el mudeer gaal: kafu 3alaikum, ma gassartaw!","The manager said: “Well done, you really came through!”"],
+ ["لَوْ عِرَفْنا إنّ الكَهْرَبا بَتِنْطِفي، چانْ يِينا بَدْري.","law 3irafna enna el kahraba batintifi, chaan yeena badri.","If we'd known the power would go off, we would have come in early."],
+ ["عَلى كِلْ حالْ، الحَمْدِلله عَلى كِلْ شَيْ.","3ala kil 7aal, el 7amdillah 3ala kil shai.","Anyway, thank God for everything."],
+ ["الحِيْنْ أنا تَعْبانْ موتْ، وْ أبا أرْقُدْ وَبَسْ.","el7een ana ta3baan moot, wo aba argud w bas.","Now I'm dead tired, and I just want to sleep."]]},
+{level:"B2",title:"Two languages at home",lines:[
+ ["عْيالي يِرْمِسونْ لُغَتَيْنْ: إنْقِليزي وْ عَرَبي.","3yaali yirmisoon lughatain: ingleezi wo 3arabi.","My kids speak two languages: English and Arabic."],
+ ["فِيْ المَدْرَسَة يِرْمِسونْ إنْقِليزي، بَسْ فِيْ البِيْتْ نْحاوِلْ نِرْمِسْ عَرَبي.","fee el madrasa yirmisoon ingleezi, bas fee el bait n7aawil nirmes 3arabi.","At school they speak English, but at home we try to speak Arabic."],
+ ["بِصَراحَة، مُبْ دايْماً سَهِلْ.","bsara7a, mub daayman sahil.","Honestly, it isn't always easy."],
+ ["أحْياناً عَلي يْرُدّ بِالإنْقِليزي، حَتّى لَوْ أسْألَه بِالعَرَبي.","a7yaanan 3ali yrudd bil ingleezi, 7atta law as'alah bil 3arabi.","Sometimes Ali answers in English, even if I ask him in Arabic."],
+ ["بَسْ كِلْ ما رَمَسْناه عَرَبي أكْثَرْ، كِلْ ما تْعَلَّمْ أسْرَعْ.","bas kil ma ramasnaah 3arabi akthar, kil ma t3allam asra3.","But the more we speak Arabic with him, the faster he learns."],
+ ["يِدّتَه ما تِرْمِسْ وِياه إلّا عَرَبي، وْ هُوْ يْحِبّها وايِدْ.","yiddetah ma tirmes wiyaah illa 3arabi, wo hu y7ebbha wayed.","His grandma speaks nothing but Arabic with him, and he loves her dearly."],
+ ["عَشانْ چِذي، يِتْعَلَّمْ مِنْها كَلِماتْ ما يِتْعَلَّمْها فِيْ المَدْرَسَة.","3ashaan chidhi, yit3allam minha kalimaat ma yit3allamha fee el madrasa.","That's why he learns words from her that he doesn't learn at school."],
+ ["وْ مَرْيَمْ مِنْ الحِيْنْ تِعْرَفْ تْغَنّي أغاني عَرَبِيّة.","wo Maryam min el7een ti3ref tghanni aghaani 3arabiyya.","And Maryam can already sing Arabic songs."],
+ ["أتْمَنّى إنَّهُمْ لَمّا يِكْبَرونْ، ما يِنْسونْ العَرَبي.","atmanna ennahum lamma yikbaroon, ma yinsoon el 3arabi.","I hope that when they grow up, they won't forget Arabic."],
+ ["يا لَيْتْني تْعَلَّمْتْ عَرَبي وْ أنا صْغيرْ!","yalaitni t3allamt 3arabi wo ana sgheer!","I wish I had learned Arabic when I was little!"],
+ ["عَلى كِلْ حالْ، اللُّغَة مُبْ بَسْ كَلِماتْ؛ هِيْ الأهَلْ وْ السّوالِفْ وْ الذِّكْرَياتْ.","3ala kil 7aal, el lugha mub bas kalimaat; hi el ahal wo el suwaalif wo el dhikrayaat.","Anyway, a language isn't just words; it's family, stories and memories."],
+ ["وْ الحَمْدِلله، الحِيْنْ كِلْنا نِرْمِسْ عَرَبي فِيْ البِيْتْ.","wo el 7amdillah, el7een kilna nirmes 3arabi fee el bait.","And thank God, now we all speak Arabic at home."]]},
 ];
 
-function revealText(k){const el=document.getElementById('txtout'+k);if(el)el.innerHTML=`<div class="gloss" style="margin-top:8px"><div class="ar" style="font-size:1.45rem;line-height:1.95">${TEXTS[k].ar}</div><div class="az" style="margin-top:6px">${esc(TEXTS[k].az)}</div></div>`;}
-function renderRead(b){let h=`<div class="hd"><span class="n">✍️</span><h2>Translate by level</h2></div>
-  <p class="lead">Read the English, say/write the whole thing in Emirati, then reveal to check. Match your level (A1 → B2).</p>`;
- TEXTS.forEach((t,k)=>{h+=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>${esc(t.title)}</b><span class="tag">${t.level}</span></div>
-   <div class="en" style="line-height:1.6">${esc(t.en)}</div>
-   <div class="reveal" style="margin-top:8px" onclick="revealText(${k})">tap to reveal the Emirati ▾</div><div id="txtout${k}"></div></div>`;});
- h+=`<div class="hd"><span class="n">📖</span><h2>Reading passages</h2></div><p class="lead">Read aloud; use Arabizi as a crutch, then turn it off.</p>`;
+/* texts: one sentence per line → read, EN→AR or AR→EN, sentence by sentence */
+let RD={lvl:'A1',mode:'read'};
+function setRd(k,v){RD[k]=v;renderRefBody();}
+function rdLine(t,k,i){const L=t.lines[i],id=`rl${k}_${i}`;
+ const ar=`<div class="ar" style="font-size:1.4rem;line-height:1.9">${L[0]}</div><div class="az">${esc(L[1])}</div>`,en=`<div class="en note">${esc(L[2])}</div>`;
+ if(RD.mode==='read')return `<div class="gloss rdl">${ar}${en}</div>`;
+ const shown=RD.mode==='en2ar'?`<div class="en" style="font-weight:600">${esc(L[2])}</div>`:ar,hid=RD.mode==='en2ar'?ar:en;
+ return `<div class="gloss rdl"><span class="note" style="float:left;margin-right:8px">${i+1}</span>${shown}<div id="${id}"><span class="reveal" onclick="rdShow('${id}',${k},${i})">reveal ▾</span></div></div>`;}
+function rdShow(id,k,i){const L=TEXTS[k].lines[i],el=document.getElementById(id);if(!el)return;
+ el.innerHTML=RD.mode==='en2ar'?`<div class="ar" style="font-size:1.4rem;line-height:1.9">${L[0]}</div><div class="az">${esc(L[1])}</div>`:`<div class="en note">${esc(L[2])}</div>`;}
+function rdAll(k){TEXTS[k].lines.forEach((_,i)=>rdShow(`rl${k}_${i}`,k,i));}
+function renderRead(b){
+ let h=`<div class="hd"><span class="n">📖</span><h2>Texts by level</h2></div>
+  <p class="lead">Longer texts, one sentence per line. <b>Read</b> them aloud with everything shown, then test yourself both ways: <b>EN → AR</b> (say each sentence in Emirati, then reveal) and <b>AR → EN</b>.</p>
+  <div class="chips">${['A1','A2','B1','B2'].map(l=>`<span class="chip ${RD.lvl===l?'on':''}" onclick="setRd('lvl','${l}')">${l} <span class="pill-count">${TEXTS.filter(t=>t.level===l).length}</span></span>`).join('')}</div>
+  <div class="chips">${[['read','📖 Read'],['en2ar','EN → AR'],['ar2en','AR → EN']].map(m=>`<span class="chip g ${RD.mode===m[0]?'on':''}" onclick="setRd('mode','${m[0]}')">${m[1]}</span>`).join('')}</div>`;
+ TEXTS.forEach((t,k)=>{if(t.level!==RD.lvl)return;
+  h+=`<details class="card"${h.indexOf('<details')<0?' open':''}><summary style="display:flex;justify-content:space-between;align-items:center"><b>${esc(t.title)}</b><span class="tag">${t.level} · ${t.lines.length} lines</span></summary>
+   <div style="margin-top:8px">${t.lines.map((_,i)=>rdLine(t,k,i)).join('')}</div>
+   ${RD.mode==='read'?'':`<div class="btnrow" style="margin-top:8px"><button class="btn sm ghost" onclick="rdAll(${k})">Reveal all</button></div>`}</details>`;});
+ h+=`<div class="hd"><span class="n">📖</span><h2>Short reading passages</h2></div><p class="lead">Read aloud; use Arabizi as a crutch, then turn it off.</p>`;
  READ.forEach(t=>{h+=`<div class="card"><h3>${esc(t.title)}</h3>`;t.lines.forEach(l=>{h+=`<div class="gloss" style="margin:12px 0"><div class="ar" style="font-size:1.5rem">${l[0]}</div><div class="az">${esc(l[1])}</div><div class="en note">${esc(l[2])}</div></div>`;});h+=`</div>`;});
  h+=`<div class="hd"><span class="n">✍️</span><h2>Translation drills</h2></div><p class="lead">Say each in Emirati, then reveal.</p>`;
  DRILL_TXT.forEach(d=>{h+=`<div class="card tight"><div class="en" style="font-weight:600">${esc(d.en)}</div>
    <div class="reveal" onclick="this.outerHTML='<div class=&quot;gloss&quot;><div class=&quot;ar&quot; style=&quot;font-size:1.4rem&quot;>${d.ar}</div><div class=&quot;az&quot;>${esc(d.az)}</div></div>'">tap to reveal ▾</div></div>`;});
  b.innerHTML=h;}
+function openTexts(lvl){RD.lvl=lvl;refTab='read';go('ref');renderRef();}
 
 /* ================= NAV ================= */
 function go(tab){S.tab=tab;save();
