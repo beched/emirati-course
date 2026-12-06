@@ -1,9 +1,21 @@
 # Emirati Arabic — Speak in 1 Hour
 
-A fast, practical **Emirati Arabic** course: a coherent 23‑lesson path, a Petrov‑style
-verb‑conjugation drill engine, Anki‑style flashcards, a graded ~850‑word vocabulary bank,
-a reviewed conversation phrasebook, a root/word builder, and an English→Emirati
-"arabicizer". All Arabic is fully vowel‑marked and every line has optional Arabizi.
+A fast, practical **Emirati Arabic** course: a coherent 45‑lesson path (A1 → B2), a Petrov‑style
+verb‑conjugation drill engine (47 fully conjugated verbs × 8 persons × every tense), Anki‑style
+flashcards, a graded ~1,100‑word vocabulary bank, a reviewed ~700‑line conversation phrasebook, a root/pattern
+(wazn) builder, and an English→Emirati "arabicizer". All Arabic is fully vowel‑marked and every line
+has optional Arabizi.
+
+Highlights:
+- **Roots & patterns** — four lessons (A2 → B2) on how words are built from 3‑letter roots
+  (faa3il, maf3ool, maf3al, fa33aal, forms II–X, fa3laan, af3al, mafaa3il…) with an endless
+  root+pattern drill over ~90 real Emirati roots.
+- **Talking with kids** — two lessons, a kids phrasebook and a generator that builds orders, bans,
+  "let's…", offers and feelings to a boy / girl / group from the verbs you know.
+- **Endings for all 8 persons** — my/me/with me/for me/mine on nouns, 3ind, wiya, li, 7ag and verbs.
+- **Texts** — 4 longer texts per level, sentence by sentence: read, EN → AR, AR → EN.
+- Every lesson: teaching tables → words → 14–20 mixed checks (choose, gap, fix, build, match, say)
+  → infinite drill, plus an "everything so far" review mode.
 
 It runs **fully offline** as an installable PWA on iPhone/Safari.
 
